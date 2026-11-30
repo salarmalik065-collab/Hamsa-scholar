@@ -6,17 +6,22 @@
   <title>Hamsa Scholars — 1-on-1 Quran, English &amp; Biology</title>
   <style>
     :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --surface-soft: #efece4;
-      --ink: #16202a;
-      --muted: #556270;
-      --primary: #14534a;
-      --primary-hover: #0e3e37;
-      --accent: #b68938;
-      --border: #e2ddd2;
-      --radius: 16px;
-      --shadow: 0 12px 32px rgba(22, 32, 42, 0.06);
+      --bg: #f4f1ea;
+      --bg-deep: #ebe6db;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --ink: #0f1923;
+      --muted: #52606d;
+      --primary: #0f4c44;
+      --primary-2: #196b60;
+      --accent: #c4933f;
+      --accent-soft: rgba(196, 147, 63, 0.14);
+      --border: rgba(15, 25, 35, 0.1);
+      --radius: 20px;
+      --shadow-3d:
+        0 24px 50px -18px rgba(15, 25, 35, 0.18),
+        0 8px 20px -10px rgba(15, 76, 68, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     * {
@@ -25,12 +30,80 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background: linear-gradient(165deg, var(--bg) 0%, var(--bg-deep) 55%, #e5dfd2 100%);
       color: var(--ink);
       line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Animated Background Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.42;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(15, 76, 68, 0.26), transparent 70%);
+      top: -110px;
+      left: -90px;
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(196, 147, 63, 0.25), transparent 70%);
+      top: 26%;
+      right: -110px;
+      animation-duration: 18s;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(25, 107, 96, 0.18), transparent 70%);
+      bottom: -120px;
+      left: 22%;
+      animation-duration: 20s;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(26px, -22px, 0) scale(1.06);
+      }
+      100% {
+        transform: translate3d(-18px, 24px, 0) scale(0.96);
+      }
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
     }
 
     a {
@@ -40,7 +113,7 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -49,9 +122,10 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(246, 244, 239, 0.9);
-      backdrop-filter: blur(10px);
+      z-index: 30;
+      background: rgba(244, 241, 234, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -59,7 +133,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 74px;
       gap: 16px;
     }
 
@@ -69,29 +143,54 @@
     }
 
     .brand-name {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--primary);
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, var(--primary), #1d7a6e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .brand-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
+      font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       font-size: 0.94rem;
+      font-weight: 500;
       color: var(--muted);
     }
 
+    .nav-links a {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
     .nav-links a:hover {
-      color: var(--ink);
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
     }
 
     .btn {
@@ -99,75 +198,106 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
-      border-radius: 10px;
+      padding: 12px 22px;
+      border-radius: 12px;
       font-weight: 600;
       font-size: 0.95rem;
       border: none;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.2s ease;
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
       color: #fff;
+      box-shadow: 0 10px 24px -8px rgba(15, 76, 68, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 30px -10px rgba(15, 76, 68, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.99);
     }
 
     .btn-ghost {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.65);
       color: var(--ink);
       border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
     }
 
     .btn-ghost:hover {
-      background: var(--surface-soft);
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -12px rgba(15, 25, 35, 0.25);
     }
 
     /* Hero */
     .hero {
-      padding: 64px 0 48px;
+      padding: 68px 0 48px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
+      gap: 40px;
       align-items: center;
     }
 
     .pill {
-      display: inline-block;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(196, 147, 63, 0.35);
       color: var(--primary);
       font-size: 0.82rem;
-      font-weight: 600;
-      padding: 6px 12px;
+      font-weight: 700;
+      padding: 7px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px -10px rgba(196, 147, 63, 0.45);
+      animation: fadeSlideUp 0.65s ease both;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(196, 147, 63, 0.22);
+      animation: pulseDot 2.2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.75; }
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.15;
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      line-height: 1.12;
       letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      animation: fadeSlideUp 0.75s ease both;
     }
 
     h1 span {
-      color: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 20%, var(--accent) 120%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero p.lead {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: 26px;
       max-width: 560px;
+      animation: fadeSlideUp 0.85s ease both;
     }
 
     .hero-actions {
@@ -175,6 +305,7 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 28px;
+      animation: fadeSlideUp 0.95s ease both;
     }
 
     .trust-row {
@@ -182,22 +313,74 @@
       flex-wrap: wrap;
       gap: 20px;
       font-size: 0.88rem;
+      font-weight: 500;
       color: var(--muted);
-      padding-top: 16px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
+      animation: fadeSlideUp 1.05s ease both;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 3D Tilt Wrapper & Cards */
+    .tilt-wrap {
+      perspective: 1100px;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+
+    .tilt-card:hover {
+      box-shadow:
+        0 32px 60px -20px rgba(15, 25, 35, 0.24),
+        0 12px 26px -12px rgba(15, 76, 68, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-color: rgba(15, 76, 68, 0.24);
+    }
+
+    .tilt-lift {
+      transform: translateZ(18px);
     }
 
     /* Interactive Matchmaker Card */
     .matchmaker {
       background: var(--surface);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
+      padding: 26px;
+      box-shadow: var(--shadow-3d);
+      position: relative;
+    }
+
+    .matchmaker::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(196, 147, 63, 0.45), rgba(15, 76, 68, 0.18), transparent 70%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
 
     .matchmaker h2 {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       margin-bottom: 4px;
     }
 
@@ -221,39 +404,43 @@
 
     select, input {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: #fcfbf8;
+      background: rgba(255, 255, 255, 0.92);
       font-size: 0.92rem;
       color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     select:focus, input:focus {
-      outline: 2px solid rgba(20, 83, 74, 0.25);
+      outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 76, 68, 0.12);
     }
 
     .preview-box {
       margin-top: 16px;
       padding: 16px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px dashed #c8c0b0;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(15, 76, 68, 0.05), rgba(196, 147, 63, 0.08));
+      border: 1px solid rgba(196, 147, 63, 0.28);
+      transition: transform 0.25s ease;
     }
 
     .preview-title {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #9b6f22;
+      font-weight: 800;
       margin-bottom: 6px;
     }
 
     .preview-main {
-      font-weight: 600;
-      font-size: 0.98rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
       margin-bottom: 6px;
     }
 
@@ -264,17 +451,17 @@
 
     /* Sections */
     section {
-      padding: 56px 0;
+      padding: 62px 0;
     }
 
     .section-head {
-      max-width: 620px;
-      margin-bottom: 32px;
+      max-width: 640px;
+      margin-bottom: 34px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-      letter-spacing: -0.02em;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      letter-spacing: -0.025em;
       margin-bottom: 8px;
     }
 
@@ -285,47 +472,78 @@
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 24px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow-3d);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0.75;
     }
 
     .card-tag {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--primary);
-      background: var(--surface-soft);
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
+      background: rgba(15, 76, 68, 0.09);
+      border: 1px solid rgba(15, 76, 68, 0.14);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
     .card h3 {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       margin-bottom: 8px;
     }
 
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--muted);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Trial Form Section */
     .trial-box {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow-3d);
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 32px;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
       align-items: start;
     }
 
@@ -342,20 +560,23 @@
     .success-msg {
       display: none;
       margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #e7f4f1;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(15, 76, 68, 0.1);
+      border: 1px solid rgba(15, 76, 68, 0.25);
       color: var(--primary);
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0;
+      padding: 30px 0;
       color: var(--muted);
       font-size: 0.88rem;
       text-align: center;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(8px);
     }
 
     @media (max-width: 860px) {
@@ -374,10 +595,34 @@
       .form-grid {
         grid-template-columns: 1fr;
       }
+
+      .trial-box {
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .pill, .pill-dot, h1, .hero p.lead, .hero-actions, .trust-row {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .tilt-card {
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
   <header>
     <div class="container nav">
@@ -398,7 +643,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="pill">1-on-1 Live Classes • UK &amp; USA Time Zones</span>
+          <span class="pill"><span class="pill-dot"></span>1-on-1 Live Classes • UK &amp; USA Time Zones</span>
           <h1>Focused learning in <span>Quran, English &amp; Biology</span> for young minds.</h1>
           <p class="lead">
             Calm, structured one-on-one sessions designed around busy UK and US family evenings—starting with two no-pressure trial lessons.
@@ -414,111 +659,139 @@
           </div>
         </div>
 
-        <aside class="matchmaker" aria-label="Interactive Session Preview">
-          <h2>Instant Schedule &amp; Track Preview</h2>
-          <p class="sub">Pick your region and subject to see a sample learning setup.</p>
+        <div class="tilt-wrap">
+          <aside class="matchmaker tilt-card" aria-label="Interactive Session Preview">
+            <div class="tilt-lift">
+              <h2>Instant Schedule &amp; Track Preview</h2>
+              <p class="sub">Pick your region and subject to see a sample learning setup.</p>
 
-          <div class="field">
-            <label for="regionSelect">Parent Location</label>
-            <select id="regionSelect">
-              <option value="UK">United Kingdom (GMT / BST)</option>
-              <option value="US-East">USA — Eastern Time (EST / EDT)</option>
-              <option value="US-Central">USA — Central Time (CST / CDT)</option>
-              <option value="US-West">USA — Pacific Time (PST / PDT)</option>
-            </select>
-          </div>
+              <div class="field">
+                <label for="regionSelect">Parent Location</label>
+                <select id="regionSelect">
+                  <option value="UK">United Kingdom (GMT / BST)</option>
+                  <option value="US-East">USA — Eastern Time (EST / EDT)</option>
+                  <option value="US-Central">USA — Central Time (CST / CDT)</option>
+                  <option value="US-West">USA — Pacific Time (PST / PDT)</option>
+                </select>
+              </div>
 
-          <div class="field">
-            <label for="subjectSelect">Primary Subject</label>
-            <select id="subjectSelect">
-              <option value="Quran">Quran (Nazra, Tajweed &amp; Hifz)</option>
-              <option value="English">English (Reading, Writing &amp; Grammar)</option>
-              <option value="Biology">Biology (School, GCSE / High School)</option>
-            </select>
-          </div>
+              <div class="field">
+                <label for="subjectSelect">Primary Subject</label>
+                <select id="subjectSelect">
+                  <option value="Quran">Quran (Nazra, Tajweed &amp; Hifz)</option>
+                  <option value="English">English (Reading, Writing &amp; Grammar)</option>
+                  <option value="Biology">Biology (School, GCSE / High School)</option>
+                </select>
+              </div>
 
-          <div class="field">
-            <label for="freqSelect">Weekly Pace</label>
-            <select id="freqSelect">
-              <option value="3 days / week">3 days / week (Steady progress)</option>
-              <option value="2 days / week">2 days / week (Balanced routine)</option>
-              <option value="5 days / week">5 days / week (Intensive track)</option>
-            </select>
-          </div>
+              <div class="field">
+                <label for="freqSelect">Weekly Pace</label>
+                <select id="freqSelect">
+                  <option value="3 days / week">3 days / week (Steady progress)</option>
+                  <option value="2 days / week">2 days / week (Balanced routine)</option>
+                  <option value="5 days / week">5 days / week (Intensive track)</option>
+                </select>
+              </div>
 
-          <div class="preview-box" id="previewBox">
-            <div class="preview-title">Sample Fit</div>
-            <div class="preview-main" id="previewMain"></div>
-            <div class="preview-detail" id="previewDetail"></div>
-          </div>
-        </aside>
+              <div class="preview-box" id="previewBox">
+                <div class="preview-title">Sample Fit</div>
+                <div class="preview-main" id="previewMain"></div>
+                <div class="preview-detail" id="previewDetail"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <section id="subjects">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2>Three Core Tracks, Tailored to the Student</h2>
           <p>Every student starts at their current level without rushed group classes or generic worksheets.</p>
         </div>
 
         <div class="grid-3">
-          <article class="card">
-            <span class="card-tag">Faith &amp; Recitation</span>
-            <h3>Quran Studies</h3>
-            <p>Patient guidance from foundational letters and proper Tajweed to fluent recitation and structured memorization in clear English.</p>
-          </article>
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-lift">
+                <span class="card-tag">Faith &amp; Recitation</span>
+                <h3>Quran Studies</h3>
+                <p>Patient guidance from foundational letters and proper Tajweed to fluent recitation and structured memorization in clear English.</p>
+              </div>
+            </article>
+          </div>
 
-          <article class="card">
-            <span class="card-tag">Language &amp; Expression</span>
-            <h3>English</h3>
-            <p>Practical support for reading fluency, essay structure, vocabulary, and everyday academic confidence.</p>
-          </article>
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-lift">
+                <span class="card-tag">Language &amp; Expression</span>
+                <h3>English</h3>
+                <p>Practical support for reading fluency, essay structure, vocabulary, and everyday academic confidence.</p>
+              </div>
+            </article>
+          </div>
 
-          <article class="card">
-            <span class="card-tag">Life Sciences</span>
-            <h3>Biology</h3>
-            <p>Visual, concept-first explanations covering cell biology, genetics, human systems, and exam preparation.</p>
-          </article>
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-lift">
+                <span class="card-tag">Life Sciences</span>
+                <h3>Biology</h3>
+                <p>Visual, concept-first explanations covering cell biology, genetics, human systems, and exam preparation.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="how-it-works">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <h2>How Your First Week Works</h2>
           <p>Simple, transparent, and built around real family schedules.</p>
         </div>
 
         <div class="grid-3">
-          <article class="card">
-            <span class="card-tag">Step 01</span>
-            <h3>Share Your Goal</h3>
-            <p>Tell us your child's age/grade, preferred subject, and convenient evening hours in the UK or US.</p>
-          </article>
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-lift">
+                <span class="card-tag">Step 01</span>
+                <h3>Share Your Goal</h3>
+                <p>Tell us your child's age/grade, preferred subject, and convenient evening hours in the UK or US.</p>
+              </div>
+            </article>
+          </div>
 
-          <article class="card">
-            <span class="card-tag">Step 02</span>
-            <h3>Take 2 Free Trials</h3>
-            <p>Experience two live 1-on-1 sessions so you and your child can judge teaching clarity and comfort firsthand.</p>
-          </article>
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-lift">
+                <span class="card-tag">Step 02</span>
+                <h3>Take 2 Free Trials</h3>
+                <p>Experience two live 1-on-1 sessions so you and your child can judge teaching clarity and comfort firsthand.</p>
+              </div>
+            </article>
+          </div>
 
-          <article class="card">
-            <span class="card-tag">Step 03</span>
-            <h3>Follow a Steady Routine</h3>
-            <p>Lock in a consistent weekly schedule with regular feedback on milestones and areas to practice.</p>
-          </article>
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-lift">
+                <span class="card-tag">Step 03</span>
+                <h3>Follow a Steady Routine</h3>
+                <p>Lock in a consistent weekly schedule with regular feedback on milestones and areas to practice.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="trial">
       <div class="container">
-        <div class="trial-box">
+        <div class="trial-box reveal">
           <div>
             <span class="card-tag">Free Trial Request</span>
-            <h2 style="font-size: 1.7rem; margin-bottom: 10px;">Reserve 2 Free Trial Classes</h2>
+            <h2 style="font-size: 1.75rem; margin-bottom: 10px;">Reserve 2 Free Trial Classes</h2>
             <p style="color: var(--muted); margin-bottom: 16px;">
               Fill out the quick details and we will coordinate a convenient time slot matching your local evening schedule.
             </p>
@@ -580,6 +853,7 @@
     const freqSelect = document.getElementById("freqSelect");
     const previewMain = document.getElementById("previewMain");
     const previewDetail = document.getElementById("previewDetail");
+    const previewBox = document.getElementById("previewBox");
 
     const slotMap = {
       "UK": "Typical window: 4:30 PM – 9:00 PM UK time",
@@ -601,12 +875,54 @@
 
       previewMain.textContent = `${subject} • ${freq} (${region})`;
       previewDetail.textContent = `${slotMap[region]} — ${focusMap[subject]}`;
+      previewBox.style.transform = "scale(1.015)";
+      setTimeout(() => {
+        previewBox.style.transform = "scale(1)";
+      }, 180);
     }
 
     regionSelect.addEventListener("change", updatePreview);
     subjectSelect.addEventListener("change", updatePreview);
     freqSelect.addEventListener("change", updatePreview);
     updatePreview();
+
+    // Subtle 3D Tilt on Cards
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReducedMotion) {
+      document.querySelectorAll(".tilt-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateX = (-y * 8).toFixed(2);
+          const rotateY = (x * 9).toFixed(2);
+          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0px)";
+        });
+      });
+    }
+
+    // Scroll Reveal Observer
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    }
 
     const trialForm = document.getElementById("trialForm");
     const successMsg = document.getElementById("successMsg");
