@@ -189,8 +189,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.9rem;
+      gap: 20px;
+      font-size: 0.89rem;
       font-weight: 600;
       color: var(--muted);
     }
@@ -266,7 +266,7 @@
 
     /* Hero */
     .hero {
-      padding: 64px 0 52px;
+      padding: 60px 0 48px;
     }
 
     .hero-grid {
@@ -287,7 +287,7 @@
       color: var(--sage-dark);
       font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-3d-brand {
@@ -324,14 +324,14 @@
       font-size: 1.02rem;
       color: var(--muted);
       max-width: 575px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .subject-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .subj-chip {
@@ -348,14 +348,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .trust-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
       font-size: 0.87rem;
       color: var(--muted);
@@ -394,12 +394,12 @@
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 28px;
+      padding: 26px;
       box-shadow: var(--shadow-card);
     }
 
     .matchmaker h2 {
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       margin-bottom: 6px;
       font-weight: 700;
     }
@@ -472,12 +472,12 @@
 
     /* Sections */
     section {
-      padding: 64px 0;
+      padding: 60px 0;
     }
 
     .section-head {
-      max-width: 660px;
-      margin-bottom: 34px;
+      max-width: 680px;
+      margin-bottom: 32px;
     }
 
     .section-head .kicker {
@@ -513,6 +513,12 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
     }
 
     .card {
@@ -571,6 +577,132 @@
       color: var(--muted);
     }
 
+    /* Study Gallery Strip */
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      padding: 16px 20px;
+    }
+
+    .photo-caption h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .photo-caption p {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Global Schools & Colleges Tabs */
+    .schools-panel {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .country-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .country-tab {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .country-tab:hover {
+      border-color: var(--sage);
+      background: var(--sage-tint);
+    }
+
+    .country-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 8px 18px -10px rgba(19, 34, 56, 0.55);
+    }
+
+    .country-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .country-meta h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .country-meta span {
+      font-size: 0.85rem;
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    .school-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .school-item {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(248, 245, 239, 0.72);
+      border: 1px solid var(--border);
+    }
+
+    .school-item strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .school-item span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .schools-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     /* Showcase & Tuition Approach */
     .showcase-grid {
       display: grid;
@@ -594,7 +726,7 @@
     .showcase-media img {
       display: block;
       width: 100%;
-      height: 300px;
+      height: 290px;
       object-fit: cover;
     }
 
@@ -762,6 +894,8 @@
     @media (max-width: 900px) {
       .hero-grid,
       .grid-3,
+      .grid-2,
+      .school-list,
       .showcase-grid,
       .trial-box {
         grid-template-columns: 1fr;
@@ -779,7 +913,8 @@
       }
 
       .trial-box,
-      .showcase-grid {
+      .showcase-grid,
+      .schools-panel {
         padding: 22px;
       }
     }
@@ -820,8 +955,9 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#subjects">Subjects</a>
+        <a href="#global-schools">Global Schools</a>
         <a href="#how-it-works">How It Works</a>
-        <a href="#plans">Learning Plans</a>
+        <a href="#plans">Plans</a>
         <a href="#faq">FAQ</a>
         <a href="#trial">Free Trial</a>
       </nav>
@@ -834,12 +970,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">1-on-1 Live Online Tuition • Ages 7–16 • UK, USA, Canada, Australia &amp; Global</span>
+          <span class="eyebrow">1-on-1 Live Online Tuition • Ages 7–16 • US, Canada, Australia, Singapore &amp; Malaysia</span>
           <div class="hero-3d-brand">THE STUDY SOCIETY</div>
           <h1>Personalised 1-on-1 lessons built around your child.</h1>
           <p class="tagline-banner">A place to learn. A space to grow.</p>
           <p class="lead">
-            Dedicated one-to-one online tutors in Quran, English, Biology, and Urdu for children and teens aged 7–16—combining structured academic guidance, patience, and flexible international schedules.
+            Dedicated one-to-one online tutors in Quran, English, Biology, and Urdu for learners aged 7–16—combining structured academic guidance, patience, and flexible international schedules.
           </p>
 
           <div class="subject-pills" aria-label="Subjects Offered">
@@ -879,11 +1015,12 @@
               <div class="field">
                 <label for="regionSelect">Family Time Zone / Country</label>
                 <select id="regionSelect">
+                  <option value="US-East">United States &amp; Canada East (EST / EDT)</option>
+                  <option value="US-Central">United States &amp; Canada Central (CST / CDT)</option>
+                  <option value="US-West">United States &amp; Canada West (PST / PDT)</option>
                   <option value="UK">United Kingdom (GMT / BST)</option>
-                  <option value="US-East">USA &amp; Canada East (EST / EDT)</option>
-                  <option value="US-Central">USA &amp; Canada Central (CST / CDT)</option>
-                  <option value="US-West">USA &amp; Canada West (PST / PDT)</option>
                   <option value="AU">Australia (AEST / AEDT)</option>
+                  <option value="SG-MY">Singapore &amp; Malaysia (SGT / MYT)</option>
                 </select>
               </div>
 
@@ -987,6 +1124,61 @@
             </article>
           </div>
         </div>
+
+        <div class="grid-2 reveal" style="margin-top: 26px;">
+          <div class="photo-card">
+            <img
+              src="https://savvylearning.com/wp-content/uploads/2026/04/fifth-grade-online-tutoring-student-learning.png"
+              alt="Young learner taking notes at a desk during an online one-to-one tutoring lesson"
+            />
+            <div class="photo-caption">
+              <h3>Interactive 1-on-1 Sessions</h3>
+              <p>Live screen-guided lessons with note-taking, guided practice, and direct mentor feedback.</p>
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <img
+              src="https://blog.schoolspecialty.com/wp-content/uploads/2016/06/Main-6-1200x624.jpg"
+              alt="Students reading books together surrounded by library shelves"
+            />
+            <div class="photo-caption">
+              <h3>Reading, Language &amp; Study Habits</h3>
+              <p>Building strong reading comprehension, vocabulary, and independent study skills from age 7 to 16.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="global-schools">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">International School &amp; Curriculum Familiarity</span>
+          <h2>Aligned With Leading Schools Across Five Countries</h2>
+          <p>Explore prominent schools and academic environments across the United States, Canada, Australia, Singapore, and Malaysia whose curricula and standards inform our tailored support.</p>
+        </div>
+
+        <div class="schools-panel reveal">
+          <div class="country-tabs" role="tablist" aria-label="Select Country">
+            <button class="country-tab active" type="button" data-country="US">United States</button>
+            <button class="country-tab" type="button" data-country="CA">Canada</button>
+            <button class="country-tab" type="button" data-country="AU">Australia</button>
+            <button class="country-tab" type="button" data-country="SG">Singapore</button>
+            <button class="country-tab" type="button" data-country="MY">Malaysia</button>
+          </div>
+
+          <div class="country-meta">
+            <h3 id="countryTitle">United States</h3>
+            <span id="countryFocus">Middle School, High School, AP &amp; Honors Alignment</span>
+          </div>
+
+          <div class="school-list" id="schoolList"></div>
+
+          <p class="schools-note">
+            Note: Featured institutions represent well-known schools and colleges in each country for curriculum and academic benchmarking.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -995,8 +1187,8 @@
         <div class="showcase-grid reveal">
           <div class="showcase-media">
             <img
-              src="https://static-01.daraz.pk/p/6645ac66fc41c8eeb0a13474e65c0236.jpg"
-              alt="Young child studying at a desk with a notebook and study lamp"
+              src="https://moreland.edu/wp-content/uploads/2025/08/mentoring-new-teachers.jpg"
+              alt="Educator guiding students in a bright classroom setting"
             />
           </div>
           <div>
@@ -1090,11 +1282,11 @@
 
           <div class="faq-item">
             <button class="faq-btn" type="button" aria-expanded="false">
-              <span>Which age groups and countries does The Study Society support?</span>
+              <span>Which countries and age groups does The Study Society support?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
-              We support students aged 7–16 across the UK, USA, Canada, Australia, and other international regions, scheduling lessons around convenient evening and weekend time slots.
+              We support students aged 7–16 across the United States, Canada, Australia, Singapore, Malaysia, the UK, and other international regions with flexible time-zone scheduling.
             </div>
           </div>
 
@@ -1133,7 +1325,7 @@
 
             <div class="field">
               <label for="contactInfo">Email or Phone / WhatsApp</label>
-              <input id="contactInfo" type="text" placeholder="name@example.com or +44..." required />
+              <input id="contactInfo" type="text" placeholder="name@example.com or +1..." required />
             </div>
 
             <div class="field">
@@ -1154,7 +1346,7 @@
 
             <div class="field full">
               <label for="notes">Country, Time Zone &amp; Preferred Days</label>
-              <input id="notes" type="text" placeholder="e.g., UK / London — Weekdays after 5:00 PM" />
+              <input id="notes" type="text" placeholder="e.g., US / New York, Toronto, Sydney, Singapore, or KL" />
             </div>
 
             <div class="full">
@@ -1187,11 +1379,12 @@
     const previewBox = document.getElementById("previewBox");
 
     const slotMap = {
-      "UK": "Typical evenings: 4:30 PM – 8:30 PM UK time",
       "US-East": "Typical evenings: 4:30 PM – 8:30 PM EST/EDT",
       "US-Central": "Typical evenings: 4:30 PM – 8:00 PM CST/CDT",
       "US-West": "Typical evenings: 4:00 PM – 7:30 PM PST/PDT",
-      "AU": "Typical after-school / weekend slots: AEST/AEDT"
+      "UK": "Typical evenings: 4:30 PM – 8:30 PM UK time",
+      "AU": "Typical after-school / weekend slots: AEST/AEDT",
+      "SG-MY": "Typical evening & weekend slots: SGT / MYT"
     };
 
     const focusMap = {
@@ -1219,6 +1412,90 @@
       el.addEventListener("change", updatePreview);
     });
     updatePreview();
+
+    const schoolsByCountry = {
+      US: {
+        title: "United States",
+        focus: "Middle School, High School, AP & Honors Alignment",
+        schools: [
+          { name: "Phillips Exeter Academy", note: "New Hampshire • Harkness discussion & analytical writing style" },
+          { name: "Thomas Jefferson High School for Science & Tech", note: "Virginia • Rigorous STEM & life-science foundation" },
+          { name: "Stuyvesant High School", note: "New York • Structured academic depth & exam readiness" },
+          { name: "University of Chicago Laboratory Schools", note: "Illinois • Inquiry-led learning across ages 7–16" }
+        ]
+      },
+      CA: {
+        title: "Canada",
+        focus: "Provincial Curricula, IB & Independent School Standards",
+        schools: [
+          { name: "Upper Canada College", note: "Toronto, Ontario • Structured academic & co-curricular balance" },
+          { name: "Havergal College", note: "Toronto, Ontario • Strong literacy, critical thinking & mentorship" },
+          { name: "Branksome Hall", note: "Toronto, Ontario • IB-style inquiry & global perspective" },
+          { name: "University of Toronto Schools (UTS)", note: "Toronto, Ontario • Enrichment & analytical foundations" }
+        ]
+      },
+      AU: {
+        title: "Australia",
+        focus: "Australian Curriculum, Selective Entry & Senior Years",
+        schools: [
+          { name: "Sydney Grammar School", note: "Sydney, NSW • Academic depth across sciences & humanities" },
+          { name: "Melbourne Grammar School", note: "Melbourne, VIC • Structured foundational & senior study skills" },
+          { name: "Scotch College Melbourne", note: "Melbourne, VIC • Guided individual growth & inquiry" },
+          { name: "Presbyterian Ladies' College Sydney", note: "Sydney, NSW • Strong writing, science & personal mentoring" }
+        ]
+      },
+      SG: {
+        title: "Singapore",
+        focus: "MOE Syllabus, PSLE, O-Level & STEM / Humanities Rigour",
+        schools: [
+          { name: "Raffles Institution", note: "Singapore • High analytical & problem-solving standards" },
+          { name: "Hwa Chong Institution", note: "Singapore • Bicultural & STEM-focused academic rigour" },
+          { name: "Anglo-Chinese School (Independent)", note: "Singapore • Structured inquiry & broad student development" },
+          { name: "NUS High School of Math & Science", note: "Singapore • Concept-first science & research mindset" }
+        ]
+      },
+      MY: {
+        title: "Malaysia",
+        focus: "IGCSE, SPM, International & Bilingual School Pathways",
+        schools: [
+          { name: "Kolej Yayasan Saad (KYS)", note: "Melaka • Residential & disciplined academic excellence" },
+          { name: "Garden International School", note: "Kuala Lumpur • British & international curriculum alignment" },
+          { name: "The Alice Smith School", note: "Kuala Lumpur • Established British primary & secondary standards" },
+          { name: "SMK Seri Bintang Utara", note: "Kuala Lumpur • Strong national & exam-oriented preparation" }
+        ]
+      }
+    };
+
+    const countryTabs = document.querySelectorAll(".country-tab");
+    const countryTitle = document.getElementById("countryTitle");
+    const countryFocus = document.getElementById("countryFocus");
+    const schoolList = document.getElementById("schoolList");
+
+    function renderCountry(code) {
+      const data = schoolsByCountry[code];
+      if (!data) return;
+      countryTitle.textContent = data.title;
+      countryFocus.textContent = data.focus;
+      schoolList.innerHTML = data.schools
+        .map(
+          (item) => `
+            <div class="school-item">
+              <strong>${item.name}</strong>
+              <span>${item.note}</span>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    countryTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        countryTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderCountry(tab.dataset.country);
+      });
+    });
+    renderCountry("US");
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReducedMotion) {
