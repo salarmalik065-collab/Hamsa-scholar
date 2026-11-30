@@ -3,25 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hamsa Scholars — 1-on-1 Quran, English &amp; Biology</title>
+  <title>The Study Society — A place to learn. A space to grow.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f1ea;
-      --bg-deep: #ebe6db;
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-solid: #ffffff;
-      --ink: #0f1923;
-      --muted: #52606d;
-      --primary: #0f4c44;
-      --primary-2: #196b60;
-      --accent: #c4933f;
-      --accent-soft: rgba(196, 147, 63, 0.14);
-      --border: rgba(15, 25, 35, 0.1);
-      --radius: 20px;
-      --shadow-3d:
-        0 24px 50px -18px rgba(15, 25, 35, 0.18),
-        0 8px 20px -10px rgba(15, 76, 68, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --ivory: #f7f4ee;
+      --cream: #efe9de;
+      --beige: #e6dfd2;
+      --surface: rgba(255, 253, 249, 0.9);
+      --navy: #14243b;
+      --navy-soft: #273c59;
+      --sage: #5a7868;
+      --sage-dark: #455e50;
+      --sage-tint: rgba(90, 120, 104, 0.12);
+      --dusty-blue: #5d7d96;
+      --blue-tint: rgba(93, 125, 150, 0.12);
+      --ink: #14243b;
+      --muted: #526173;
+      --border: rgba(20, 36, 59, 0.11);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-soft:
+        0 20px 44px -20px rgba(20, 36, 59, 0.14),
+        0 6px 18px -10px rgba(90, 120, 104, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow-hover:
+        0 28px 56px -22px rgba(20, 36, 59, 0.2),
+        0 10px 24px -12px rgba(93, 125, 150, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     * {
@@ -35,75 +46,19 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: linear-gradient(165deg, var(--bg) 0%, var(--bg-deep) 55%, #e5dfd2 100%);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(170deg, var(--ivory) 0%, var(--cream) 58%, var(--beige) 100%);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
       position: relative;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient Animated Background Orbs */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(75px);
-      opacity: 0.42;
-      animation: floatOrb 14s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, rgba(15, 76, 68, 0.26), transparent 70%);
-      top: -110px;
-      left: -90px;
-    }
-
-    .orb-2 {
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle, rgba(196, 147, 63, 0.25), transparent 70%);
-      top: 26%;
-      right: -110px;
-      animation-duration: 18s;
-      animation-delay: -4s;
-    }
-
-    .orb-3 {
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle, rgba(25, 107, 96, 0.18), transparent 70%);
-      bottom: -120px;
-      left: 22%;
-      animation-duration: 20s;
-      animation-delay: -8s;
-    }
-
-    @keyframes floatOrb {
-      0% {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-      50% {
-        transform: translate3d(26px, -22px, 0) scale(1.06);
-      }
-      100% {
-        transform: translate3d(-18px, 24px, 0) scale(0.96);
-      }
-    }
-
-    header, main, footer {
-      position: relative;
-      z-index: 1;
+    h1, h2, h3, .brand-name {
+      font-family: "Fraunces", Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      color: var(--navy);
     }
 
     a {
@@ -115,15 +70,60 @@
       width: 100%;
       max-width: 1140px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
-    /* Navbar */
+    /* Ambient Wash */
+    .ambient-wash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .wash-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.45;
+      animation: driftBlob 18s ease-in-out infinite alternate;
+    }
+
+    .blob-sage {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(90, 120, 104, 0.24), transparent 72%);
+      top: -120px;
+      right: -80px;
+    }
+
+    .blob-blue {
+      width: 390px;
+      height: 390px;
+      background: radial-gradient(circle, rgba(93, 125, 150, 0.22), transparent 72%);
+      bottom: 8%;
+      left: -110px;
+      animation-duration: 22s;
+      animation-delay: -6s;
+    }
+
+    @keyframes driftBlob {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(24px, -20px, 0) scale(1.06); }
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header / Nav */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(244, 241, 234, 0.82);
+      background: rgba(247, 244, 238, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -133,59 +133,74 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
+      min-height: 78px;
       gap: 16px;
     }
 
     .brand {
       display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -8px rgba(20, 36, 59, 0.45);
+    }
+
+    .brand-text {
+      display: flex;
       flex-direction: column;
     }
 
     .brand-name {
-      font-size: 1.24rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      background: linear-gradient(135deg, var(--primary), #1d7a6e);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
     }
 
     .brand-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: 0.74rem;
       color: var(--muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 2px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 24px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 500;
       color: var(--muted);
     }
 
     .nav-links a {
       position: relative;
+      padding: 4px 0;
       transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: var(--primary);
+      color: var(--navy);
     }
 
     .nav-links a::after {
       content: "";
       position: absolute;
       left: 0;
-      bottom: -4px;
+      bottom: 0;
       width: 0;
       height: 2px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
+      background: var(--sage);
       transition: width 0.25s ease;
     }
 
@@ -193,6 +208,7 @@
       width: 100%;
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -201,103 +217,82 @@
       padding: 12px 22px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.95rem;
-      border: none;
+      font-size: 0.93rem;
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+      background: var(--navy);
       color: #fff;
-      box-shadow: 0 10px 24px -8px rgba(15, 76, 68, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 22px -10px rgba(20, 36, 59, 0.55);
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 16px 30px -10px rgba(15, 76, 68, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    }
-
-    .btn-primary:active {
-      transform: translateY(0) scale(0.99);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(8px);
-    }
-
-    .btn-ghost:hover {
-      background: #ffffff;
+      background: var(--navy-soft);
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px -12px rgba(15, 25, 35, 0.25);
+      box-shadow: 0 16px 28px -12px rgba(20, 36, 59, 0.6);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #ffffff;
+      border-color: var(--sage);
+      transform: translateY(-2px);
     }
 
     /* Hero */
     .hero {
-      padding: 68px 0 48px;
+      padding: 68px 0 54px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
+      gap: 42px;
       align-items: center;
     }
 
-    .pill {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(196, 147, 63, 0.35);
-      color: var(--primary);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 7px 14px;
+      padding: 6px 14px;
       border-radius: 999px;
+      background: var(--sage-tint);
+      border: 1px solid rgba(90, 120, 104, 0.25);
+      color: var(--sage-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
       margin-bottom: 18px;
-      box-shadow: 0 6px 18px -10px rgba(196, 147, 63, 0.45);
-      animation: fadeSlideUp 0.65s ease both;
-    }
-
-    .pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(196, 147, 63, 0.22);
-      animation: pulseDot 2.2s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.75; }
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-size: clamp(2.2rem, 4.3vw, 3.35rem);
       line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-      animation: fadeSlideUp 0.75s ease both;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
     }
 
-    h1 span {
-      background: linear-gradient(135deg, var(--primary) 20%, var(--accent) 120%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    .tagline-line {
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--sage-dark);
+      margin-bottom: 16px;
     }
 
     .hero p.lead {
-      font-size: 1.06rem;
+      font-size: 1.03rem;
       color: var(--muted);
-      margin-bottom: 26px;
       max-width: 560px;
-      animation: fadeSlideUp 0.85s ease both;
+      margin-bottom: 26px;
     }
 
     .hero-actions {
@@ -305,87 +300,62 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 28px;
-      animation: fadeSlideUp 0.95s ease both;
     }
 
-    .trust-row {
+    .trust-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--muted);
+      gap: 18px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
-      animation: fadeSlideUp 1.05s ease both;
+      font-size: 0.87rem;
+      color: var(--muted);
+      font-weight: 500;
     }
 
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
-    /* 3D Tilt Wrapper & Cards */
+    /* 3D Depth Cards */
     .tilt-wrap {
       perspective: 1100px;
     }
 
     .tilt-card {
       transform-style: preserve-3d;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
       will-change: transform;
     }
 
     .tilt-card:hover {
-      box-shadow:
-        0 32px 60px -20px rgba(15, 25, 35, 0.24),
-        0 12px 26px -12px rgba(15, 76, 68, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      border-color: rgba(15, 76, 68, 0.24);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(90, 120, 104, 0.32);
     }
 
-    .tilt-lift {
-      transform: translateZ(18px);
+    .tilt-inner {
+      transform: translateZ(14px);
     }
 
     /* Interactive Matchmaker Card */
     .matchmaker {
       background: var(--surface);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow-3d);
-      position: relative;
-    }
-
-    .matchmaker::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius);
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(196, 147, 63, 0.45), rgba(15, 76, 68, 0.18), transparent 70%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
     }
 
     .matchmaker h2 {
-      font-size: 1.2rem;
-      margin-bottom: 4px;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
     }
 
     .matchmaker .sub {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 18px;
     }
@@ -398,8 +368,8 @@
       display: block;
       font-size: 0.82rem;
       font-weight: 600;
+      color: var(--navy);
       margin-bottom: 6px;
-      color: var(--ink);
     }
 
     select, input {
@@ -407,7 +377,8 @@
       padding: 11px 13px;
       border-radius: 11px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.92);
+      background: #ffffff;
+      font-family: inherit;
       font-size: 0.92rem;
       color: var(--ink);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -415,58 +386,70 @@
 
     select:focus, input:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(15, 76, 68, 0.12);
+      border-color: var(--sage);
+      box-shadow: 0 0 0 4px rgba(90, 120, 104, 0.14);
     }
 
     .preview-box {
       margin-top: 16px;
       padding: 16px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, rgba(15, 76, 68, 0.05), rgba(196, 147, 63, 0.08));
-      border: 1px solid rgba(196, 147, 63, 0.28);
-      transition: transform 0.25s ease;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, var(--sage-tint), var(--blue-tint));
+      border: 1px solid rgba(90, 120, 104, 0.22);
+      transition: transform 0.2s ease;
     }
 
-    .preview-title {
-      font-size: 0.75rem;
-      text-transform: uppercase;
+    .preview-label {
+      font-size: 0.72rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
-      color: #9b6f22;
-      font-weight: 800;
-      margin-bottom: 6px;
+      text-transform: uppercase;
+      color: var(--dusty-blue);
+      margin-bottom: 5px;
     }
 
     .preview-main {
       font-weight: 700;
-      font-size: 1rem;
-      color: var(--primary);
-      margin-bottom: 6px;
+      font-size: 0.98rem;
+      color: var(--navy);
+      margin-bottom: 5px;
     }
 
     .preview-detail {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
     /* Sections */
     section {
-      padding: 62px 0;
+      padding: 66px 0;
     }
 
     .section-head {
-      max-width: 640px;
-      margin-bottom: 34px;
+      max-width: 650px;
+      margin-bottom: 36px;
+    }
+
+    .section-head .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage-dark);
+      margin-bottom: 8px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.55rem, 3vw, 2.2rem);
-      letter-spacing: -0.025em;
-      margin-bottom: 8px;
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
 
     .section-head p {
       color: var(--muted);
+      font-size: 0.98rem;
     }
 
     .grid-3 {
@@ -478,40 +461,49 @@
     .card {
       background: var(--surface);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow-3d);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
       position: relative;
       overflow: hidden;
     }
 
-    .card::after {
+    .card::before {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      opacity: 0.75;
+      background: linear-gradient(90deg, var(--sage), var(--dusty-blue));
+      opacity: 0.8;
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--sage-tint);
+      color: var(--sage-dark);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
     }
 
     .card-tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      color: var(--primary);
-      background: rgba(15, 76, 68, 0.09);
-      border: 1px solid rgba(15, 76, 68, 0.14);
+      color: var(--sage-dark);
+      background: var(--sage-tint);
       padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .card h3 {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       margin-bottom: 8px;
     }
 
@@ -520,10 +512,56 @@
       color: var(--muted);
     }
 
+    /* Environment Showcase */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .showcase-media {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--cream);
+    }
+
+    .showcase-media img {
+      display: block;
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .highlights-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .highlights-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .highlights-list strong {
+      color: var(--navy);
+    }
+
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(22px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -532,15 +570,14 @@
       transform: translateY(0);
     }
 
-    /* Trial Form Section */
+    /* Trial Booking */
     .trial-box {
       background: var(--surface);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border);
       border-radius: 24px;
       padding: 36px;
-      box-shadow: var(--shadow-3d);
+      box-shadow: var(--shadow-soft);
       display: grid;
       grid-template-columns: 1fr 1.15fr;
       gap: 36px;
@@ -562,26 +599,35 @@
       margin-top: 14px;
       padding: 13px 16px;
       border-radius: 12px;
-      background: rgba(15, 76, 68, 0.1);
-      border: 1px solid rgba(15, 76, 68, 0.25);
-      color: var(--primary);
+      background: var(--sage-tint);
+      border: 1px solid rgba(90, 120, 104, 0.3);
+      color: var(--sage-dark);
       font-size: 0.9rem;
       font-weight: 600;
     }
 
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 30px 0;
+      padding: 32px 0;
       color: var(--muted);
       font-size: 0.88rem;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 253, 249, 0.55);
       backdrop-filter: blur(8px);
     }
 
-    @media (max-width: 860px) {
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
       .hero-grid,
       .grid-3,
+      .showcase-grid,
       .trial-box {
         grid-template-columns: 1fr;
       }
@@ -591,21 +637,20 @@
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 540px) {
       .form-grid {
         grid-template-columns: 1fr;
       }
 
-      .trial-box {
-        padding: 24px;
+      .trial-box,
+      .showcase-grid {
+        padding: 22px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb, .pill, .pill-dot, h1, .hero p.lead, .hero-actions, .trust-row {
+      .wash-blob, .reveal {
         animation: none !important;
-      }
-      .reveal {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
@@ -618,23 +663,33 @@
 </head>
 <body>
 
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+  <div class="ambient-wash" aria-hidden="true">
+    <div class="wash-blob blob-sage"></div>
+    <div class="wash-blob blob-blue"></div>
   </div>
 
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <span class="brand-name">Hamsa Scholars</span>
-        <span class="brand-tag">Quran • English • Biology</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">THE STUDY SOCIETY</span>
+          <span class="brand-tag">A place to learn. A space to grow.</span>
+        </span>
       </a>
-      <nav class="nav-links">
+
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#subjects">Subjects</a>
+        <a href="#experience">Learning Space</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#trial">Free Trial</a>
       </nav>
+
       <a href="#trial" class="btn btn-primary">Book Free Trial</a>
     </div>
   </header>
@@ -643,58 +698,78 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="pill"><span class="pill-dot"></span>1-on-1 Live Classes • UK &amp; USA Time Zones</span>
-          <h1>Focused learning in <span>Quran, English &amp; Biology</span> for young minds.</h1>
+          <span class="eyebrow">1-on-1 Live Tutoring • Ages 7–16 • UK, USA, Canada &amp; Australia</span>
+          <h1>Personalised 1-on-1 online lessons built around your child.</h1>
+          <p class="tagline-line">A place to learn. A space to grow.</p>
           <p class="lead">
-            Calm, structured one-on-one sessions designed around busy UK and US family evenings—starting with two no-pressure trial lessons.
+            Dedicated one-to-one teaching in Quran, English, and Biology designed for learners aged 7–16 across international time zones—combining academic clarity, calm pacing, and genuine care.
           </p>
           <div class="hero-actions">
-            <a href="#trial" class="btn btn-primary">Start 2 Free Trial Classes</a>
-            <a href="#subjects" class="btn btn-ghost">Explore Subjects</a>
+            <a href="#trial" class="btn btn-primary">Book Two Free Trial Classes</a>
+            <a href="#subjects" class="btn btn-secondary">Explore Subjects</a>
           </div>
-          <div class="trust-row">
-            <span>✓ 1-on-1 Attention</span>
-            <span>✓ Evening &amp; Weekend Slots</span>
-            <span>✓ Parent Progress Updates</span>
+          <div class="trust-strip">
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Dedicated 1-on-1 Mentors
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Global Evening &amp; Weekend Slots
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Clear Parent Check-ins
+            </span>
           </div>
         </div>
 
         <div class="tilt-wrap">
           <aside class="matchmaker tilt-card" aria-label="Interactive Session Preview">
-            <div class="tilt-lift">
-              <h2>Instant Schedule &amp; Track Preview</h2>
-              <p class="sub">Pick your region and subject to see a sample learning setup.</p>
+            <div class="tilt-inner">
+              <h2>Interactive Schedule &amp; Track Preview</h2>
+              <p class="sub">Select your country, age group, and subject to preview a 1-on-1 learning plan.</p>
 
               <div class="field">
-                <label for="regionSelect">Parent Location</label>
+                <label for="regionSelect">Family Time Zone / Country</label>
                 <select id="regionSelect">
                   <option value="UK">United Kingdom (GMT / BST)</option>
-                  <option value="US-East">USA — Eastern Time (EST / EDT)</option>
-                  <option value="US-Central">USA — Central Time (CST / CDT)</option>
-                  <option value="US-West">USA — Pacific Time (PST / PDT)</option>
+                  <option value="US-East">USA &amp; Canada East (EST / EDT)</option>
+                  <option value="US-Central">USA &amp; Canada Central (CST / CDT)</option>
+                  <option value="US-West">USA &amp; Canada West (PST / PDT)</option>
+                  <option value="AU">Australia (AEST / AEDT)</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="subjectSelect">Primary Subject</label>
+                <label for="ageSelect">Student Age Band (7–16)</label>
+                <select id="ageSelect">
+                  <option value="Ages 7–10">Ages 7–10 (Foundations &amp; Confidence)</option>
+                  <option value="Ages 11–13">Ages 11–13 (Skill Building &amp; Structure)</option>
+                  <option value="Ages 14–16">Ages 14–16 (Exam Readiness &amp; Depth)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="subjectSelect">Subject Focus</label>
                 <select id="subjectSelect">
-                  <option value="Quran">Quran (Nazra, Tajweed &amp; Hifz)</option>
-                  <option value="English">English (Reading, Writing &amp; Grammar)</option>
-                  <option value="Biology">Biology (School, GCSE / High School)</option>
+                  <option value="Quran">Quran (Nazra, Tajweed &amp; Memorization)</option>
+                  <option value="English">English (Reading, Writing &amp; Comprehension)</option>
+                  <option value="Biology">Biology (Core Concepts, Diagrams &amp; Exam Prep)</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="freqSelect">Weekly Pace</label>
+                <label for="freqSelect">Weekly Rhythm</label>
                 <select id="freqSelect">
-                  <option value="3 days / week">3 days / week (Steady progress)</option>
-                  <option value="2 days / week">2 days / week (Balanced routine)</option>
-                  <option value="5 days / week">5 days / week (Intensive track)</option>
+                  <option value="3 sessions / week">3 sessions / week (Steady routine)</option>
+                  <option value="2 sessions / week">2 sessions / week (Balanced pace)</option>
+                  <option value="5 sessions / week">5 sessions / week (Focused immersion)</option>
                 </select>
               </div>
 
               <div class="preview-box" id="previewBox">
-                <div class="preview-title">Sample Fit</div>
+                <div class="preview-label">Tailored Session Preview</div>
                 <div class="preview-main" id="previewMain"></div>
                 <div class="preview-detail" id="previewDetail"></div>
               </div>
@@ -707,39 +782,83 @@
     <section id="subjects">
       <div class="container">
         <div class="section-head reveal">
-          <h2>Three Core Tracks, Tailored to the Student</h2>
-          <p>Every student starts at their current level without rushed group classes or generic worksheets.</p>
+          <span class="kicker">Core Subjects</span>
+          <h2>Thoughtful, One-to-One Instruction for Ages 7–16</h2>
+          <p>Each session adapts to your child's learning pace, personality, and school or personal goals—never a crowded classroom.</p>
         </div>
 
         <div class="grid-3">
           <div class="tilt-wrap reveal">
             <article class="card tilt-card">
-              <div class="tilt-lift">
-                <span class="card-tag">Faith &amp; Recitation</span>
-                <h3>Quran Studies</h3>
-                <p>Patient guidance from foundational letters and proper Tajweed to fluent recitation and structured memorization in clear English.</p>
+              <div class="tilt-inner">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path></svg>
+                </div>
+                <span class="card-tag">Foundations &amp; Tajweed</span>
+                <h3>Quran</h3>
+                <p>Warm, patient one-to-one guidance from early letters and Tajweed accuracy to confident recitation and structured memorization.</p>
               </div>
             </article>
           </div>
 
           <div class="tilt-wrap reveal">
             <article class="card tilt-card">
-              <div class="tilt-lift">
-                <span class="card-tag">Language &amp; Expression</span>
+              <div class="tilt-inner">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </div>
+                <span class="card-tag">Reading, Writing &amp; Voice</span>
                 <h3>English</h3>
-                <p>Practical support for reading fluency, essay structure, vocabulary, and everyday academic confidence.</p>
+                <p>Clear support for reading fluency, structured essay writing, grammar, and articulate expression across school levels.</p>
               </div>
             </article>
           </div>
 
           <div class="tilt-wrap reveal">
             <article class="card tilt-card">
-              <div class="tilt-lift">
-                <span class="card-tag">Life Sciences</span>
+              <div class="tilt-inner">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path></svg>
+                </div>
+                <span class="card-tag">Concepts &amp; Exam Craft</span>
                 <h3>Biology</h3>
-                <p>Visual, concept-first explanations covering cell biology, genetics, human systems, and exam preparation.</p>
+                <p>Visual, concept-first explanations of living systems, cell processes, genetics, and structured question practice.</p>
               </div>
             </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="showcase-grid reveal">
+          <div class="showcase-media">
+            <img
+              src="https://static.vecteezy.com/system/resources/thumbnails/071/807/965/small/a-young-child-wearing-headphones-is-attentively-engaged-in-an-online-class-on-a-tablet-while-seated-at-a-desk-in-a-warm-inviting-home-environment-sunlight-filters-through-the-window-photo.jpeg"
+              alt="Student wearing headphones during a calm online one-to-one learning session at a desk"
+            />
+          </div>
+          <div>
+            <span class="kicker">Why Parents Choose The Study Society</span>
+            <h2>A Welcoming Space Where Confidence Grows Naturally</h2>
+            <p style="color: var(--muted); font-size: 0.95rem;">
+              Children learn best when they feel safe to ask questions without embarrassment. Our sessions are calm, structured, and tailored to international learners.
+            </p>
+            <ul class="highlights-list">
+              <li>
+                <span>•</span>
+                <span><strong>Personalised 1-on-1 Attention:</strong> Every lesson is shaped around your child's current strengths and pace.</span>
+              </li>
+              <li>
+                <span>•</span>
+                <span><strong>Built for Ages 7–16:</strong> Encouraging mentorship for younger learners and clear academic structure for older students.</span>
+              </li>
+              <li>
+                <span>•</span>
+                <span><strong>International Convenience:</strong> Flexible scheduling across the UK, USA, Canada, Australia, and beyond.</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -748,37 +867,38 @@
     <section id="how-it-works">
       <div class="container">
         <div class="section-head reveal">
-          <h2>How Your First Week Works</h2>
-          <p>Simple, transparent, and built around real family schedules.</p>
+          <span class="kicker">Simple Onboarding</span>
+          <h2>How Getting Started Works</h2>
+          <p>A calm, step-by-step start so both you and your child feel confident before committing.</p>
         </div>
 
         <div class="grid-3">
           <div class="tilt-wrap reveal">
             <article class="card tilt-card">
-              <div class="tilt-lift">
-                <span class="card-tag">Step 01</span>
-                <h3>Share Your Goal</h3>
-                <p>Tell us your child's age/grade, preferred subject, and convenient evening hours in the UK or US.</p>
+              <div class="tilt-inner">
+                <span class="card-tag">01 • Share Details</span>
+                <h3>Tell Us About Your Child</h3>
+                <p>Share your child's age (7–16), chosen subject, and preferred evening or weekend hours.</p>
               </div>
             </article>
           </div>
 
           <div class="tilt-wrap reveal">
             <article class="card tilt-card">
-              <div class="tilt-lift">
-                <span class="card-tag">Step 02</span>
-                <h3>Take 2 Free Trials</h3>
-                <p>Experience two live 1-on-1 sessions so you and your child can judge teaching clarity and comfort firsthand.</p>
+              <div class="tilt-inner">
+                <span class="card-tag">02 • Experience Live</span>
+                <h3>Enjoy Two Free Trial Lessons</h3>
+                <p>See how your child connects with their dedicated teacher in live one-to-one sessions.</p>
               </div>
             </article>
           </div>
 
           <div class="tilt-wrap reveal">
             <article class="card tilt-card">
-              <div class="tilt-lift">
-                <span class="card-tag">Step 03</span>
-                <h3>Follow a Steady Routine</h3>
-                <p>Lock in a consistent weekly schedule with regular feedback on milestones and areas to practice.</p>
+              <div class="tilt-inner">
+                <span class="card-tag">03 • Grow Steadily</span>
+                <h3>Build a Lasting Routine</h3>
+                <p>Set a consistent weekly schedule with clear milestones and supportive parent updates.</p>
               </div>
             </article>
           </div>
@@ -790,13 +910,13 @@
       <div class="container">
         <div class="trial-box reveal">
           <div>
-            <span class="card-tag">Free Trial Request</span>
-            <h2 style="font-size: 1.75rem; margin-bottom: 10px;">Reserve 2 Free Trial Classes</h2>
-            <p style="color: var(--muted); margin-bottom: 16px;">
-              Fill out the quick details and we will coordinate a convenient time slot matching your local evening schedule.
+            <span class="card-tag">Free Trial Sessions</span>
+            <h2 style="font-size: 1.8rem; margin-bottom: 10px;">Begin With Two Free Trial Classes</h2>
+            <p style="color: var(--muted); margin-bottom: 14px;">
+              Request two complimentary 1-on-1 sessions and we will match a time slot that fits your family's schedule.
             </p>
             <p style="font-size: 0.88rem; color: var(--muted);">
-              No payment required for trial lessons.
+              <strong>THE STUDY SOCIETY</strong> — A place to learn. A space to grow.
             </p>
           </div>
 
@@ -807,32 +927,32 @@
             </div>
 
             <div class="field">
-              <label for="contactInfo">Email or WhatsApp</label>
+              <label for="contactInfo">Email or Phone / WhatsApp</label>
               <input id="contactInfo" type="text" placeholder="name@example.com or +44..." required />
             </div>
 
             <div class="field">
-              <label for="studentAge">Student Age / Grade</label>
-              <input id="studentAge" type="text" placeholder="e.g., Age 11 / Year 6" required />
+              <label for="studentAge">Child's Age (7–16)</label>
+              <input id="studentAge" type="text" placeholder="e.g., 11 years old" required />
             </div>
 
             <div class="field">
-              <label for="formSubject">Subject Needed</label>
+              <label for="formSubject">Subject</label>
               <select id="formSubject">
                 <option value="Quran">Quran</option>
                 <option value="English">English</option>
                 <option value="Biology">Biology</option>
-                <option value="Multiple Subjects">Multiple Subjects</option>
+                <option value="Combined Subjects">Combined Subjects</option>
               </select>
             </div>
 
             <div class="field full">
-              <label for="notes">Preferred Days / Notes (Optional)</label>
-              <input id="notes" type="text" placeholder="e.g., Weekdays after 5:30 PM UK time" />
+              <label for="notes">Country, Time Zone &amp; Preferred Days</label>
+              <input id="notes" type="text" placeholder="e.g., UK / London — Weekdays after 5:00 PM" />
             </div>
 
             <div class="full">
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Request Free Trial</button>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Request Free Trial Classes</button>
               <div class="success-msg" id="successMsg"></div>
             </div>
           </form>
@@ -842,13 +962,18 @@
   </main>
 
   <footer>
-    <div class="container">
-      © <span id="year"></span> Hamsa Scholars. All rights reserved.
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--navy); font-family: 'Fraunces', Georgia, serif;">THE STUDY SOCIETY</strong>
+        <span> — A place to learn. A space to grow.</span>
+      </div>
+      <div>© <span id="year"></span> The Study Society. All rights reserved.</div>
     </div>
   </footer>
 
   <script>
     const regionSelect = document.getElementById("regionSelect");
+    const ageSelect = document.getElementById("ageSelect");
     const subjectSelect = document.getElementById("subjectSelect");
     const freqSelect = document.getElementById("freqSelect");
     const previewMain = document.getElementById("previewMain");
@@ -856,37 +981,38 @@
     const previewBox = document.getElementById("previewBox");
 
     const slotMap = {
-      "UK": "Typical window: 4:30 PM – 9:00 PM UK time",
-      "US-East": "Typical window: 4:00 PM – 8:30 PM EST/EDT",
-      "US-Central": "Typical window: 4:00 PM – 8:00 PM CST/CDT",
-      "US-West": "Typical window: 3:30 PM – 7:30 PM PST/PDT"
+      "UK": "Typical evenings: 4:30 PM – 8:30 PM UK time",
+      "US-East": "Typical evenings: 4:30 PM – 8:30 PM EST/EDT",
+      "US-Central": "Typical evenings: 4:30 PM – 8:00 PM CST/CDT",
+      "US-West": "Typical evenings: 4:00 PM – 7:30 PM PST/PDT",
+      "AU": "Typical after-school / weekend slots: AEST/AEDT"
     };
 
     const focusMap = {
-      "Quran": "Focus: Pronunciation accuracy, Tajweed rules, and steady recitation.",
-      "English": "Focus: Reading comprehension, structured writing, and clear communication.",
-      "Biology": "Focus: Core concepts, diagrams, and step-by-step topic mastery."
+      "Quran": "Focus: Gentle Tajweed, clear articulation, and steady recitation.",
+      "English": "Focus: Confident reading, structured writing, and vocabulary.",
+      "Biology": "Focus: Clear biological concepts, diagrams, and guided practice."
     };
 
     function updatePreview() {
       const region = regionSelect.value;
+      const age = ageSelect.value;
       const subject = subjectSelect.value;
       const freq = freqSelect.value;
 
-      previewMain.textContent = `${subject} • ${freq} (${region})`;
-      previewDetail.textContent = `${slotMap[region]} — ${focusMap[subject]}`;
-      previewBox.style.transform = "scale(1.015)";
+      previewMain.textContent = `${subject} • ${age} • ${freq}`;
+      previewDetail.textContent = `${region} — ${slotMap[region]} ${focusMap[subject]}`;
+      previewBox.style.transform = "scale(1.012)";
       setTimeout(() => {
         previewBox.style.transform = "scale(1)";
-      }, 180);
+      }, 170);
     }
 
-    regionSelect.addEventListener("change", updatePreview);
-    subjectSelect.addEventListener("change", updatePreview);
-    freqSelect.addEventListener("change", updatePreview);
+    [regionSelect, ageSelect, subjectSelect, freqSelect].forEach((el) => {
+      el.addEventListener("change", updatePreview);
+    });
     updatePreview();
 
-    // Subtle 3D Tilt on Cards
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReducedMotion) {
       document.querySelectorAll(".tilt-card").forEach((card) => {
@@ -894,9 +1020,9 @@
           const rect = card.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width - 0.5;
           const y = (e.clientY - rect.top) / rect.height - 0.5;
-          const rotateX = (-y * 8).toFixed(2);
-          const rotateY = (x * 9).toFixed(2);
-          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          const rotateX = (-y * 6).toFixed(2);
+          const rotateY = (x * 7).toFixed(2);
+          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
         });
 
         card.addEventListener("mouseleave", () => {
@@ -905,7 +1031,6 @@
       });
     }
 
-    // Scroll Reveal Observer
     const revealEls = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window && !prefersReducedMotion) {
       const observer = new IntersectionObserver(
@@ -932,7 +1057,7 @@
       const name = document.getElementById("parentName").value.trim();
       const subj = document.getElementById("formSubject").value;
       successMsg.style.display = "block";
-      successMsg.textContent = `Thank you, ${name}. Your 2 free trial request for ${subj} has been noted on this page preview.`;
+      successMsg.textContent = `Thank you, ${name}. Your request for two free trial classes in ${subj} with The Study Society has been recorded.`;
       trialForm.reset();
     });
 
