@@ -189,8 +189,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.89rem;
+      gap: 18px;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--muted);
     }
@@ -234,6 +234,12 @@
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      border-radius: 10px;
     }
 
     .btn-primary {
@@ -531,6 +537,8 @@
       position: relative;
       overflow: hidden;
       height: 100%;
+      display: flex;
+      flex-direction: column;
     }
 
     .card::before {
@@ -564,6 +572,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
+      width: fit-content;
     }
 
     .card h3 {
@@ -749,14 +758,33 @@
       color: var(--navy);
     }
 
+    /* Trial Session Breakdown */
+    .trial-step-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .trial-step-list strong {
+      color: var(--navy);
+    }
+
     /* Plans / Rhythms */
     .plan-meta {
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: auto;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--sage-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .featured-plan {
@@ -828,9 +856,25 @@
       padding: 36px;
       box-shadow: var(--shadow-card);
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 0.95fr 1.2fr;
       gap: 36px;
       align-items: start;
+    }
+
+    .assurance-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, var(--sage-tint), var(--blue-tint));
+      border: 1px solid rgba(88, 120, 103, 0.22);
+      font-size: 0.87rem;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+    }
+
+    .assurance-box strong {
+      color: var(--navy);
     }
 
     .form-grid {
@@ -846,7 +890,7 @@
     .success-msg {
       display: none;
       margin-top: 14px;
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-radius: 12px;
       background: var(--sage-tint);
       border: 1px solid rgba(88, 120, 103, 0.3);
@@ -956,7 +1000,7 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#subjects">Subjects</a>
         <a href="#global-schools">Global Schools</a>
-        <a href="#how-it-works">How It Works</a>
+        <a href="#trial-flow">Trial Flow</a>
         <a href="#plans">Plans</a>
         <a href="#faq">FAQ</a>
         <a href="#trial">Free Trial</a>
@@ -987,7 +1031,7 @@
 
           <div class="hero-actions">
             <a href="#trial" class="btn btn-primary">Book Two Free Trial Classes</a>
-            <a href="#subjects" class="btn btn-secondary">Explore All 4 Subjects</a>
+            <a href="#trial-flow" class="btn btn-secondary">See What Happens in Trials</a>
           </div>
 
           <div class="trust-strip">
@@ -1125,11 +1169,11 @@
           </div>
         </div>
 
-        <div class="grid-2 reveal" style="margin-top: 26px;">
+        <div class="grid-3 reveal" style="margin-top: 24px;">
           <div class="photo-card">
             <img
-              src="https://savvylearning.com/wp-content/uploads/2026/04/fifth-grade-online-tutoring-student-learning.png"
-              alt="Young learner taking notes at a desk during an online one-to-one tutoring lesson"
+              src="https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&w=1260&h=750&dpr=1"
+              alt="Young learner having a one-to-one video lesson with an online tutor on a laptop"
             />
             <div class="photo-caption">
               <h3>Interactive 1-on-1 Sessions</h3>
@@ -1139,12 +1183,23 @@
 
           <div class="photo-card">
             <img
+              src="https://media.istockphoto.com/id/1500715654/photo/front-view-of-focused-pupil-student-boy-studying-at-home-reading-paper-book-doing-homework.jpg?s=612x612&w=0&k=20&c=exdWk3xoww9hT-wIoxksq9V8DJheYmN0S-gRQU3Ywnw="
+              alt="Student reading and writing notes at home under a warm study lamp"
+            />
+            <div class="photo-caption">
+              <h3>Calm Evening Study Routine</h3>
+              <p>Focused after-school habits that turn difficult topics into manageable daily progress.</p>
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <img
               src="https://blog.schoolspecialty.com/wp-content/uploads/2016/06/Main-6-1200x624.jpg"
               alt="Students reading books together surrounded by library shelves"
             />
             <div class="photo-caption">
-              <h3>Reading, Language &amp; Study Habits</h3>
-              <p>Building strong reading comprehension, vocabulary, and independent study skills from age 7 to 16.</p>
+              <h3>Reading, Language &amp; Depth</h3>
+              <p>Building strong comprehension, vocabulary, and academic confidence from age 7 to 16.</p>
             </div>
           </div>
         </div>
@@ -1182,9 +1237,69 @@
       </div>
     </section>
 
-    <section id="how-it-works">
+    <section id="trial-flow">
       <div class="container">
-        <div class="showcase-grid reveal">
+        <div class="section-head reveal">
+          <span class="kicker">Transparent Trial Experience</span>
+          <h2>What Happens in Your Two Free Trial Classes</h2>
+          <p>Parents know exactly how each subject starts before committing to a weekly routine.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-inner">
+                <span class="card-tag">Quran Trial</span>
+                <h3>Letters, Makharij &amp; Tajweed</h3>
+                <ul class="trial-step-list">
+                  <li><strong>Trial 1:</strong> Gentle reading &amp; pronunciation check at the child's pace.</li>
+                  <li><strong>Trial 2:</strong> Guided Tajweed or recitation flow + clear weekly roadmap.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-inner">
+                <span class="card-tag">English Trial</span>
+                <h3>Reading, Structure &amp; Voice</h3>
+                <ul class="trial-step-list">
+                  <li><strong>Trial 1:</strong> Comprehension &amp; speaking comfort check in a relaxed setting.</li>
+                  <li><strong>Trial 2:</strong> Guided paragraph/essay craft &amp; targeted skill plan.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-inner">
+                <span class="card-tag">Biology Trial</span>
+                <h3>Core Concepts &amp; Diagrams</h3>
+                <ul class="trial-step-list">
+                  <li><strong>Trial 1:</strong> Diagnostic check on key topics &amp; visual concept walkthrough.</li>
+                  <li><strong>Trial 2:</strong> Structured explanation + question-answering habit check.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-inner">
+                <span class="card-tag">Urdu Trial</span>
+                <h3>Script, Reading &amp; Speech</h3>
+                <ul class="trial-step-list">
+                  <li><strong>Trial 1:</strong> Conversational ease &amp; reading/writing level check.</li>
+                  <li><strong>Trial 2:</strong> Interactive script/vocabulary practice + tailored learning plan.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="showcase-grid reveal" style="margin-top: 26px;">
           <div class="showcase-media">
             <img
               src="https://moreland.edu/wp-content/uploads/2025/08/mentoring-new-teachers.jpg"
@@ -1221,7 +1336,7 @@
         <div class="section-head reveal">
           <span class="kicker">Flexible Weekly Rhythms</span>
           <h2>Choose a Pace That Fits Family Life</h2>
-          <p>All plans start with two complimentary trial lessons and can be tailored to single or multiple subjects.</p>
+          <p>Select a weekly rhythm below to pre-fill your free trial request in seconds.</p>
         </div>
 
         <div class="grid-3">
@@ -1231,7 +1346,10 @@
                 <span class="card-tag">2 Days / Week</span>
                 <h3>Foundation Rhythm</h3>
                 <p>Ideal for building a gentle habit alongside busy school weeks, sports, or family activities.</p>
-                <div class="plan-meta">Includes 2 Free Trial Classes • 1-on-1 Live</div>
+                <div class="plan-meta">
+                  <span>2 Free Trials • 1-on-1</span>
+                  <button type="button" class="btn btn-secondary btn-sm select-plan-btn" data-plan="2 days / week">Select Pace</button>
+                </div>
               </div>
             </article>
           </div>
@@ -1242,7 +1360,10 @@
                 <span class="card-tag">3 Days / Week • Most Popular</span>
                 <h3>Steady Growth</h3>
                 <p>Balanced weekly momentum for consistent improvement in Quran, English, Biology, or Urdu.</p>
-                <div class="plan-meta">Includes 2 Free Trial Classes • Regular Check-ins</div>
+                <div class="plan-meta">
+                  <span>2 Free Trials • Check-ins</span>
+                  <button type="button" class="btn btn-primary btn-sm select-plan-btn" data-plan="3 days / week">Select Pace</button>
+                </div>
               </div>
             </article>
           </div>
@@ -1253,7 +1374,10 @@
                 <span class="card-tag">5 Days / Week</span>
                 <h3>Focused Immersion</h3>
                 <p>Designed for faster progress, structured memorization, or targeted exam and skill readiness.</p>
-                <div class="plan-meta">Includes 2 Free Trial Classes • Dedicated Pace</div>
+                <div class="plan-meta">
+                  <span>2 Free Trials • Dedicated</span>
+                  <button type="button" class="btn btn-secondary btn-sm select-plan-btn" data-plan="5 days / week">Select Pace</button>
+                </div>
               </div>
             </article>
           </div>
@@ -1309,12 +1433,18 @@
           <div>
             <span class="card-tag">Free Trial Sessions</span>
             <h2 style="font-size: 1.8rem; margin-bottom: 10px; font-weight: 700;">Start With Two Free Trial Classes</h2>
-            <p style="color: var(--muted); margin-bottom: 14px;">
+            <p style="color: var(--muted); margin-bottom: 12px;">
               Share your details and preferred subject—Quran, English, Biology, or Urdu—and we will arrange suitable trial slots in your local time zone.
             </p>
             <p style="font-size: 0.9rem; color: var(--navy); font-weight: 600;">
               THE STUDY SOCIETY — A place to learn. A space to grow.
             </p>
+
+            <div class="assurance-box">
+              <div><strong>No Upfront Payment:</strong> Two live 1-on-1 trial lessons first.</div>
+              <div><strong>Tailored Time Zones:</strong> Scheduled around family evenings or weekends.</div>
+              <div><strong>Direct Follow-Up:</strong> Clear slot options shared based on your notes.</div>
+            </div>
           </div>
 
           <form id="trialForm" class="form-grid">
@@ -1412,6 +1542,29 @@
       el.addEventListener("change", updatePreview);
     });
     updatePreview();
+
+    // Sync plan selection to preview & trial form
+    document.querySelectorAll(".select-plan-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const plan = btn.dataset.plan;
+        if (freqSelect) {
+          for (const opt of freqSelect.options) {
+            if (opt.value === plan) {
+              freqSelect.value = plan;
+              updatePreview();
+              break;
+            }
+          }
+        }
+        const notesInput = document.getElementById("notes");
+        if (notesInput && !notesInput.value.includes(plan)) {
+          notesInput.value = notesInput.value
+            ? `${notesInput.value} (${plan})`
+            : `Preferred pace: ${plan}`;
+        }
+        document.getElementById("trial")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
 
     const schoolsByCountry = {
       US: {
@@ -1549,8 +1702,9 @@
       e.preventDefault();
       const name = document.getElementById("parentName").value.trim();
       const subj = document.getElementById("formSubject").value;
+      const age = document.getElementById("studentAge").value.trim();
       successMsg.style.display = "block";
-      successMsg.textContent = `Thank you, ${name}. Your request for two free trial classes in ${subj} with THE STUDY SOCIETY has been recorded.`;
+      successMsg.textContent = `Thank you, ${name}. Your request for two free trial classes in ${subj} (${age}) with THE STUDY SOCIETY has been recorded.`;
       trialForm.reset();
     });
 
