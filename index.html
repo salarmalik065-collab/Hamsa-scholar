@@ -3,35 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Study Society — A place to learn. A space to grow.</title>
+  <title>THE STUDY SOCIETY — A place to learn. A space to grow.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ivory: #f7f4ee;
-      --cream: #efe9de;
-      --beige: #e6dfd2;
-      --surface: rgba(255, 253, 249, 0.9);
-      --navy: #14243b;
-      --navy-soft: #273c59;
-      --sage: #5a7868;
-      --sage-dark: #455e50;
-      --sage-tint: rgba(90, 120, 104, 0.12);
-      --dusty-blue: #5d7d96;
-      --blue-tint: rgba(93, 125, 150, 0.12);
-      --ink: #14243b;
-      --muted: #526173;
-      --border: rgba(20, 36, 59, 0.11);
-      --radius-lg: 22px;
+      --ivory: #f8f5ef;
+      --cream: #f0eae0;
+      --beige: #e5ddd0;
+      --surface: rgba(255, 254, 251, 0.92);
+      --navy: #132238;
+      --navy-deep: #0b1524;
+      --navy-soft: #263c5c;
+      --sage: #587867;
+      --sage-dark: #425d4f;
+      --sage-tint: rgba(88, 120, 103, 0.12);
+      --dusty-blue: #587994;
+      --blue-tint: rgba(88, 121, 148, 0.12);
+      --warm-sand: #c69c5b;
+      --ink: #132238;
+      --muted: #516072;
+      --border: rgba(19, 34, 56, 0.11);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
       --radius-md: 14px;
-      --shadow-soft:
-        0 20px 44px -20px rgba(20, 36, 59, 0.14),
-        0 6px 18px -10px rgba(90, 120, 104, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --shadow-hover:
-        0 28px 56px -22px rgba(20, 36, 59, 0.2),
-        0 10px 24px -12px rgba(93, 125, 150, 0.14),
+      --shadow-card:
+        0 22px 48px -22px rgba(19, 34, 56, 0.16),
+        0 8px 20px -12px rgba(88, 120, 103, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-elevated:
+        0 32px 64px -22px rgba(19, 34, 56, 0.24),
+        0 12px 26px -12px rgba(88, 121, 148, 0.16),
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
@@ -47,7 +50,10 @@
 
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(170deg, var(--ivory) 0%, var(--cream) 58%, var(--beige) 100%);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(88, 120, 103, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(88, 121, 148, 0.09), transparent 44%),
+        linear-gradient(175deg, var(--ivory) 0%, var(--cream) 55%, var(--beige) 100%);
       color: var(--ink);
       line-height: 1.65;
       overflow-x: hidden;
@@ -55,9 +61,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .brand-name {
+    h1, h2, h3, .brand-3d-title {
       font-family: "Fraunces", Georgia, "Times New Roman", serif;
-      font-weight: 600;
       color: var(--navy);
     }
 
@@ -68,49 +73,23 @@
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 22px;
     }
 
-    /* Ambient Wash */
-    .ambient-wash {
+    /* Subtle Architectural Grid Overlay */
+    .bg-grid {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      overflow: hidden;
-    }
-
-    .wash-blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(85px);
-      opacity: 0.45;
-      animation: driftBlob 18s ease-in-out infinite alternate;
-    }
-
-    .blob-sage {
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, rgba(90, 120, 104, 0.24), transparent 72%);
-      top: -120px;
-      right: -80px;
-    }
-
-    .blob-blue {
-      width: 390px;
-      height: 390px;
-      background: radial-gradient(circle, rgba(93, 125, 150, 0.22), transparent 72%);
-      bottom: 8%;
-      left: -110px;
-      animation-duration: 22s;
-      animation-delay: -6s;
-    }
-
-    @keyframes driftBlob {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(24px, -20px, 0) scale(1.06); }
+      background-image:
+        linear-gradient(to right, rgba(19, 34, 56, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 34, 56, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 85%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 85%);
     }
 
     header, main, footer {
@@ -118,14 +97,14 @@
       z-index: 1;
     }
 
-    /* Header / Nav */
+    /* Header & 3D Logo */
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(247, 244, 238, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 40;
+      background: rgba(248, 245, 239, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -133,53 +112,86 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 78px;
+      min-height: 82px;
       gap: 16px;
     }
 
-    .brand {
+    .brand-3d {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
+      perspective: 700px;
     }
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--navy);
+    .logo-3d-cube {
+      width: 46px;
+      height: 46px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+
+    .brand-3d:hover .logo-3d-cube {
+      transform: rotateY(14deg) rotateX(8deg) translateY(-2px);
+    }
+
+    .logo-3d-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 13px;
+      background: linear-gradient(145deg, var(--sage), var(--dusty-blue));
+      transform: translate3d(4px, 5px, -8px);
+      opacity: 0.85;
+    }
+
+    .logo-3d-front {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 13px;
+      background: linear-gradient(150deg, var(--navy-soft) 0%, var(--navy) 55%, var(--navy-deep) 100%);
       color: var(--ivory);
       display: grid;
       place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 8px 18px -8px rgba(20, 36, 59, 0.45);
+      box-shadow:
+        0 12px 22px -10px rgba(19, 34, 56, 0.65),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.35),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .brand-text {
+    .brand-3d-copy {
       display: flex;
       flex-direction: column;
     }
 
-    .brand-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      line-height: 1.15;
+    .brand-3d-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.12;
+      color: var(--navy);
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9),
+        0 2px 0 rgba(88, 120, 103, 0.22),
+        0 5px 12px rgba(19, 34, 56, 0.14);
     }
 
-    .brand-tag {
-      font-size: 0.74rem;
-      color: var(--muted);
-      font-weight: 500;
+    .brand-3d-tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--sage-dark);
       margin-top: 2px;
+      letter-spacing: 0.01em;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 0.92rem;
-      font-weight: 500;
+      gap: 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--muted);
     }
 
@@ -200,7 +212,8 @@
       bottom: 0;
       width: 0;
       height: 2px;
-      background: var(--sage);
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sage), var(--dusty-blue));
       transition: width 0.25s ease;
     }
 
@@ -224,21 +237,25 @@
     }
 
     .btn-primary {
-      background: var(--navy);
+      background: linear-gradient(145deg, var(--navy-soft), var(--navy));
       color: #fff;
-      box-shadow: 0 10px 22px -10px rgba(20, 36, 59, 0.55);
+      box-shadow:
+        0 12px 24px -10px rgba(19, 34, 56, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .btn-primary:hover {
-      background: var(--navy-soft);
       transform: translateY(-2px);
-      box-shadow: 0 16px 28px -12px rgba(20, 36, 59, 0.6);
+      box-shadow:
+        0 18px 32px -12px rgba(19, 34, 56, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
 
     .btn-secondary {
       background: var(--surface);
       color: var(--navy);
       border-color: var(--border);
+      box-shadow: 0 6px 16px -10px rgba(19, 34, 56, 0.18);
     }
 
     .btn-secondary:hover {
@@ -249,13 +266,13 @@
 
     /* Hero */
     .hero {
-      padding: 68px 0 54px;
+      padding: 64px 0 52px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 42px;
+      grid-template-columns: 1.16fr 0.84fr;
+      gap: 40px;
       align-items: center;
     }
 
@@ -266,40 +283,72 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--sage-tint);
-      border: 1px solid rgba(90, 120, 104, 0.25);
+      border: 1px solid rgba(88, 120, 103, 0.26);
       color: var(--sage-dark);
       font-size: 0.8rem;
       font-weight: 600;
       margin-bottom: 18px;
     }
 
-    h1 {
-      font-size: clamp(2.2rem, 4.3vw, 3.35rem);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
+    .hero-3d-brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-bottom: 8px;
+      text-shadow:
+        0 1px 0 #fff,
+        0 2px 0 rgba(88, 120, 103, 0.28),
+        0 4px 0 rgba(88, 121, 148, 0.16),
+        0 10px 20px rgba(19, 34, 56, 0.16);
     }
 
-    .tagline-line {
+    h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.2rem);
+      line-height: 1.13;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .tagline-banner {
       font-family: "Fraunces", Georgia, serif;
       font-style: italic;
-      font-size: 1.15rem;
+      font-size: 1.16rem;
       color: var(--sage-dark);
       margin-bottom: 16px;
     }
 
     .hero p.lead {
-      font-size: 1.03rem;
+      font-size: 1.02rem;
       color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 26px;
+      max-width: 575px;
+      margin-bottom: 24px;
+    }
+
+    .subject-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .subj-chip {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      color: var(--navy);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .trust-strip {
@@ -319,7 +368,7 @@
       gap: 7px;
     }
 
-    /* 3D Depth Cards */
+    /* 3D Interactive Tilt Cards */
     .tilt-wrap {
       perspective: 1100px;
     }
@@ -331,55 +380,56 @@
     }
 
     .tilt-card:hover {
-      box-shadow: var(--shadow-hover);
-      border-color: rgba(90, 120, 104, 0.32);
+      box-shadow: var(--shadow-elevated);
+      border-color: rgba(88, 120, 103, 0.34);
     }
 
     .tilt-inner {
       transform: translateZ(14px);
     }
 
-    /* Interactive Matchmaker Card */
+    /* Matchmaker Card */
     .matchmaker {
       background: var(--surface);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       padding: 28px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-card);
     }
 
     .matchmaker h2 {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       margin-bottom: 6px;
+      font-weight: 700;
     }
 
     .matchmaker .sub {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .field label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       color: var(--navy);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     select, input {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 13px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: #ffffff;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--ink);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -387,52 +437,52 @@
     select:focus, input:focus {
       outline: none;
       border-color: var(--sage);
-      box-shadow: 0 0 0 4px rgba(90, 120, 104, 0.14);
+      box-shadow: 0 0 0 4px rgba(88, 120, 103, 0.14);
     }
 
     .preview-box {
-      margin-top: 16px;
-      padding: 16px;
+      margin-top: 14px;
+      padding: 15px;
       border-radius: var(--radius-md);
       background: linear-gradient(145deg, var(--sage-tint), var(--blue-tint));
-      border: 1px solid rgba(90, 120, 104, 0.22);
+      border: 1px solid rgba(88, 120, 103, 0.24);
       transition: transform 0.2s ease;
     }
 
     .preview-label {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--dusty-blue);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .preview-main {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--navy);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .preview-detail {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     /* Sections */
     section {
-      padding: 66px 0;
+      padding: 64px 0;
     }
 
     .section-head {
-      max-width: 650px;
-      margin-bottom: 36px;
+      max-width: 660px;
+      margin-bottom: 34px;
     }
 
     .section-head .kicker {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -441,21 +491,28 @@
     }
 
     .section-head h2 {
-      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
       line-height: 1.18;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
+      font-weight: 700;
     }
 
     .section-head p {
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.97rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
 
     .card {
@@ -463,10 +520,11 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-soft);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
       position: relative;
       overflow: hidden;
+      height: 100%;
     }
 
     .card::before {
@@ -477,52 +535,53 @@
       right: 0;
       height: 3px;
       background: linear-gradient(90deg, var(--sage), var(--dusty-blue));
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
     .icon-badge {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: var(--sage-tint);
       color: var(--sage-dark);
       display: grid;
       place-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .card-tag {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--sage-dark);
       background: var(--sage-tint);
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .card h3 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       margin-bottom: 8px;
+      font-weight: 700;
     }
 
     .card p {
-      font-size: 0.93rem;
+      font-size: 0.91rem;
       color: var(--muted);
     }
 
-    /* Environment Showcase */
+    /* Showcase & Tuition Approach */
     .showcase-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 0.95fr 1.05fr;
       gap: 32px;
       align-items: center;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       padding: 32px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-card);
     }
 
     .showcase-media {
@@ -542,15 +601,15 @@
     .highlights-list {
       list-style: none;
       display: grid;
-      gap: 14px;
-      margin-top: 18px;
+      gap: 12px;
+      margin-top: 16px;
     }
 
     .highlights-list li {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--muted);
     }
 
@@ -558,16 +617,74 @@
       color: var(--navy);
     }
 
-    /* Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Plans / Rhythms */
+    .plan-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--sage-dark);
     }
 
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+    .featured-plan {
+      border-color: rgba(88, 120, 103, 0.42);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(88, 120, 103, 0.06));
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 860px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 10px 24px -18px rgba(19, 34, 56, 0.25);
+    }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 18px 20px;
+      font-family: inherit;
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-icon {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--sage-dark);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
     }
 
     /* Trial Booking */
@@ -575,9 +692,9 @@
       background: var(--surface);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: var(--radius-xl);
       padding: 36px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-card);
       display: grid;
       grid-template-columns: 1fr 1.15fr;
       gap: 36px;
@@ -600,7 +717,7 @@
       padding: 13px 16px;
       border-radius: 12px;
       background: var(--sage-tint);
-      border: 1px solid rgba(90, 120, 104, 0.3);
+      border: 1px solid rgba(88, 120, 103, 0.3);
       color: var(--sage-dark);
       font-size: 0.9rem;
       font-weight: 600;
@@ -612,8 +729,8 @@
       padding: 32px 0;
       color: var(--muted);
       font-size: 0.88rem;
-      background: rgba(255, 253, 249, 0.55);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 254, 251, 0.65);
+      backdrop-filter: blur(10px);
     }
 
     .footer-inner {
@@ -622,6 +739,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1020px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 900px) {
@@ -637,7 +772,8 @@
       }
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 580px) {
+      .grid-4,
       .form-grid {
         grid-template-columns: 1fr;
       }
@@ -649,13 +785,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .wash-blob, .reveal {
-        animation: none !important;
+      .reveal {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
       }
-      .tilt-card {
+      .tilt-card, .logo-3d-cube {
         transition: none !important;
       }
     }
@@ -663,30 +798,31 @@
 </head>
 <body>
 
-  <div class="ambient-wash" aria-hidden="true">
-    <div class="wash-blob blob-sage"></div>
-    <div class="wash-blob blob-blue"></div>
-  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
 
   <header>
     <div class="container nav">
-      <a href="#" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-          </svg>
+      <a href="#" class="brand-3d">
+        <span class="logo-3d-cube" aria-hidden="true">
+          <span class="logo-3d-back"></span>
+          <span class="logo-3d-front">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </span>
         </span>
-        <span class="brand-text">
-          <span class="brand-name">THE STUDY SOCIETY</span>
-          <span class="brand-tag">A place to learn. A space to grow.</span>
+        <span class="brand-3d-copy">
+          <span class="brand-3d-title">THE STUDY SOCIETY</span>
+          <span class="brand-3d-tag">A place to learn. A space to grow.</span>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#subjects">Subjects</a>
-        <a href="#experience">Learning Space</a>
         <a href="#how-it-works">How It Works</a>
+        <a href="#plans">Learning Plans</a>
+        <a href="#faq">FAQ</a>
         <a href="#trial">Free Trial</a>
       </nav>
 
@@ -698,28 +834,38 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">1-on-1 Live Tutoring • Ages 7–16 • UK, USA, Canada &amp; Australia</span>
-          <h1>Personalised 1-on-1 online lessons built around your child.</h1>
-          <p class="tagline-line">A place to learn. A space to grow.</p>
+          <span class="eyebrow">1-on-1 Live Online Tuition • Ages 7–16 • UK, USA, Canada, Australia &amp; Global</span>
+          <div class="hero-3d-brand">THE STUDY SOCIETY</div>
+          <h1>Personalised 1-on-1 lessons built around your child.</h1>
+          <p class="tagline-banner">A place to learn. A space to grow.</p>
           <p class="lead">
-            Dedicated one-to-one teaching in Quran, English, and Biology designed for learners aged 7–16 across international time zones—combining academic clarity, calm pacing, and genuine care.
+            Dedicated one-to-one online tutors in Quran, English, Biology, and Urdu for children and teens aged 7–16—combining structured academic guidance, patience, and flexible international schedules.
           </p>
+
+          <div class="subject-pills" aria-label="Subjects Offered">
+            <span class="subj-chip">Quran</span>
+            <span class="subj-chip">English</span>
+            <span class="subj-chip">Biology</span>
+            <span class="subj-chip">Urdu</span>
+          </div>
+
           <div class="hero-actions">
             <a href="#trial" class="btn btn-primary">Book Two Free Trial Classes</a>
-            <a href="#subjects" class="btn btn-secondary">Explore Subjects</a>
+            <a href="#subjects" class="btn btn-secondary">Explore All 4 Subjects</a>
           </div>
+
           <div class="trust-strip">
             <span class="trust-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Dedicated 1-on-1 Mentors
+              Dedicated 1-on-1 Tutors
             </span>
             <span class="trust-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Global Evening &amp; Weekend Slots
+              2 Free Trial Lessons
             </span>
             <span class="trust-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Clear Parent Check-ins
+              Ages 7–16 Tailored Pace
             </span>
           </div>
         </div>
@@ -728,7 +874,7 @@
           <aside class="matchmaker tilt-card" aria-label="Interactive Session Preview">
             <div class="tilt-inner">
               <h2>Interactive Schedule &amp; Track Preview</h2>
-              <p class="sub">Select your country, age group, and subject to preview a 1-on-1 learning plan.</p>
+              <p class="sub">Preview a tailored 1-on-1 plan by region, age band, and subject.</p>
 
               <div class="field">
                 <label for="regionSelect">Family Time Zone / Country</label>
@@ -755,7 +901,8 @@
                 <select id="subjectSelect">
                   <option value="Quran">Quran (Nazra, Tajweed &amp; Memorization)</option>
                   <option value="English">English (Reading, Writing &amp; Comprehension)</option>
-                  <option value="Biology">Biology (Core Concepts, Diagrams &amp; Exam Prep)</option>
+                  <option value="Biology">Biology (Concepts, Diagrams &amp; Exam Prep)</option>
+                  <option value="Urdu">Urdu (Reading, Writing, Speaking &amp; Literature)</option>
                 </select>
               </div>
 
@@ -783,20 +930,20 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="kicker">Core Subjects</span>
-          <h2>Thoughtful, One-to-One Instruction for Ages 7–16</h2>
-          <p>Each session adapts to your child's learning pace, personality, and school or personal goals—never a crowded classroom.</p>
+          <h2>Four Dedicated Subjects for Ages 7–16</h2>
+          <p>Every student receives individual attention adapted to their school level, learning style, and family goals.</p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-4">
           <div class="tilt-wrap reveal">
             <article class="card tilt-card">
               <div class="tilt-inner">
                 <div class="icon-badge" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path></svg>
                 </div>
-                <span class="card-tag">Foundations &amp; Tajweed</span>
+                <span class="card-tag">Recitation &amp; Tajweed</span>
                 <h3>Quran</h3>
-                <p>Warm, patient one-to-one guidance from early letters and Tajweed accuracy to confident recitation and structured memorization.</p>
+                <p>Patient one-to-one support from foundational letters and Tajweed rules to fluent recitation and structured memorization.</p>
               </div>
             </article>
           </div>
@@ -805,11 +952,11 @@
             <article class="card tilt-card">
               <div class="tilt-inner">
                 <div class="icon-badge" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                 </div>
-                <span class="card-tag">Reading, Writing &amp; Voice</span>
+                <span class="card-tag">Reading &amp; Writing</span>
                 <h3>English</h3>
-                <p>Clear support for reading fluency, structured essay writing, grammar, and articulate expression across school levels.</p>
+                <p>Clear guidance for reading comprehension, structured essays, grammar, vocabulary, and confident academic expression.</p>
               </div>
             </article>
           </div>
@@ -818,47 +965,26 @@
             <article class="card tilt-card">
               <div class="tilt-inner">
                 <div class="icon-badge" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path></svg>
                 </div>
-                <span class="card-tag">Concepts &amp; Exam Craft</span>
+                <span class="card-tag">Concepts &amp; Exams</span>
                 <h3>Biology</h3>
-                <p>Visual, concept-first explanations of living systems, cell processes, genetics, and structured question practice.</p>
+                <p>Visual, concept-first lessons covering cell biology, human systems, genetics, diagrams, and exam question technique.</p>
               </div>
             </article>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="experience">
-      <div class="container">
-        <div class="showcase-grid reveal">
-          <div class="showcase-media">
-            <img
-              src="https://static.vecteezy.com/system/resources/thumbnails/071/807/965/small/a-young-child-wearing-headphones-is-attentively-engaged-in-an-online-class-on-a-tablet-while-seated-at-a-desk-in-a-warm-inviting-home-environment-sunlight-filters-through-the-window-photo.jpeg"
-              alt="Student wearing headphones during a calm online one-to-one learning session at a desk"
-            />
-          </div>
-          <div>
-            <span class="kicker">Why Parents Choose The Study Society</span>
-            <h2>A Welcoming Space Where Confidence Grows Naturally</h2>
-            <p style="color: var(--muted); font-size: 0.95rem;">
-              Children learn best when they feel safe to ask questions without embarrassment. Our sessions are calm, structured, and tailored to international learners.
-            </p>
-            <ul class="highlights-list">
-              <li>
-                <span>•</span>
-                <span><strong>Personalised 1-on-1 Attention:</strong> Every lesson is shaped around your child's current strengths and pace.</span>
-              </li>
-              <li>
-                <span>•</span>
-                <span><strong>Built for Ages 7–16:</strong> Encouraging mentorship for younger learners and clear academic structure for older students.</span>
-              </li>
-              <li>
-                <span>•</span>
-                <span><strong>International Convenience:</strong> Flexible scheduling across the UK, USA, Canada, Australia, and beyond.</span>
-              </li>
-            </ul>
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card">
+              <div class="tilt-inner">
+                <div class="icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                </div>
+                <span class="card-tag">Script, Speech &amp; Fluency</span>
+                <h3>Urdu</h3>
+                <p>Structured one-to-one coaching in Urdu reading, script writing, conversational fluency, and school/heritage comprehension.</p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -866,19 +992,65 @@
 
     <section id="how-it-works">
       <div class="container">
+        <div class="showcase-grid reveal">
+          <div class="showcase-media">
+            <img
+              src="https://static-01.daraz.pk/p/6645ac66fc41c8eeb0a13474e65c0236.jpg"
+              alt="Young child studying at a desk with a notebook and study lamp"
+            />
+          </div>
+          <div>
+            <span class="kicker">Our Tuition Approach</span>
+            <h2>Structured 1-on-1 Support That Builds Real Confidence</h2>
+            <p style="color: var(--muted); font-size: 0.95rem;">
+              Designed for international families who value calm, accountable teaching where every child can ask questions freely.
+            </p>
+            <ul class="highlights-list">
+              <li>
+                <span>•</span>
+                <span><strong>Step 1 — Level Check &amp; Goal Mapping:</strong> We identify your child's starting level (ages 7–16) and clear weekly targets.</span>
+              </li>
+              <li>
+                <span>•</span>
+                <span><strong>Step 2 — Two Free Trial Sessions:</strong> Experience live 1-on-1 lessons before making any long-term commitment.</span>
+              </li>
+              <li>
+                <span>•</span>
+                <span><strong>Step 3 — Consistent Progress &amp; Feedback:</strong> Regular lessons paired with clear guidance for parents on growth and next steps.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="container">
         <div class="section-head reveal">
-          <span class="kicker">Simple Onboarding</span>
-          <h2>How Getting Started Works</h2>
-          <p>A calm, step-by-step start so both you and your child feel confident before committing.</p>
+          <span class="kicker">Flexible Weekly Rhythms</span>
+          <h2>Choose a Pace That Fits Family Life</h2>
+          <p>All plans start with two complimentary trial lessons and can be tailored to single or multiple subjects.</p>
         </div>
 
         <div class="grid-3">
           <div class="tilt-wrap reveal">
             <article class="card tilt-card">
               <div class="tilt-inner">
-                <span class="card-tag">01 • Share Details</span>
-                <h3>Tell Us About Your Child</h3>
-                <p>Share your child's age (7–16), chosen subject, and preferred evening or weekend hours.</p>
+                <span class="card-tag">2 Days / Week</span>
+                <h3>Foundation Rhythm</h3>
+                <p>Ideal for building a gentle habit alongside busy school weeks, sports, or family activities.</p>
+                <div class="plan-meta">Includes 2 Free Trial Classes • 1-on-1 Live</div>
+              </div>
+            </article>
+          </div>
+
+          <div class="tilt-wrap reveal">
+            <article class="card tilt-card featured-plan">
+              <div class="tilt-inner">
+                <span class="card-tag">3 Days / Week • Most Popular</span>
+                <h3>Steady Growth</h3>
+                <p>Balanced weekly momentum for consistent improvement in Quran, English, Biology, or Urdu.</p>
+                <div class="plan-meta">Includes 2 Free Trial Classes • Regular Check-ins</div>
               </div>
             </article>
           </div>
@@ -886,21 +1058,54 @@
           <div class="tilt-wrap reveal">
             <article class="card tilt-card">
               <div class="tilt-inner">
-                <span class="card-tag">02 • Experience Live</span>
-                <h3>Enjoy Two Free Trial Lessons</h3>
-                <p>See how your child connects with their dedicated teacher in live one-to-one sessions.</p>
+                <span class="card-tag">5 Days / Week</span>
+                <h3>Focused Immersion</h3>
+                <p>Designed for faster progress, structured memorization, or targeted exam and skill readiness.</p>
+                <div class="plan-meta">Includes 2 Free Trial Classes • Dedicated Pace</div>
               </div>
             </article>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="tilt-wrap reveal">
-            <article class="card tilt-card">
-              <div class="tilt-inner">
-                <span class="card-tag">03 • Grow Steadily</span>
-                <h3>Build a Lasting Routine</h3>
-                <p>Set a consistent weekly schedule with clear milestones and supportive parent updates.</p>
-              </div>
-            </article>
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Common Questions</span>
+          <h2>Helpful Answers for Parents</h2>
+          <p>Everything you need to know before booking your child's free trial sessions.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button class="faq-btn" type="button" aria-expanded="true">
+              <span>How do the two free trial classes work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Your child gets two live one-to-one trial lessons in your chosen subject so you and your child can experience the teaching style, clarity, and comfort first-hand with no upfront payment.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false">
+              <span>Which age groups and countries does The Study Society support?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              We support students aged 7–16 across the UK, USA, Canada, Australia, and other international regions, scheduling lessons around convenient evening and weekend time slots.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false">
+              <span>Can my child study Urdu alongside Quran, English, or Biology?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. You can book a single subject or select Combined Subjects in the trial form to tailor a study plan around your child's priorities.
+            </div>
           </div>
         </div>
       </div>
@@ -911,12 +1116,12 @@
         <div class="trial-box reveal">
           <div>
             <span class="card-tag">Free Trial Sessions</span>
-            <h2 style="font-size: 1.8rem; margin-bottom: 10px;">Begin With Two Free Trial Classes</h2>
+            <h2 style="font-size: 1.8rem; margin-bottom: 10px; font-weight: 700;">Start With Two Free Trial Classes</h2>
             <p style="color: var(--muted); margin-bottom: 14px;">
-              Request two complimentary 1-on-1 sessions and we will match a time slot that fits your family's schedule.
+              Share your details and preferred subject—Quran, English, Biology, or Urdu—and we will arrange suitable trial slots in your local time zone.
             </p>
-            <p style="font-size: 0.88rem; color: var(--muted);">
-              <strong>THE STUDY SOCIETY</strong> — A place to learn. A space to grow.
+            <p style="font-size: 0.9rem; color: var(--navy); font-weight: 600;">
+              THE STUDY SOCIETY — A place to learn. A space to grow.
             </p>
           </div>
 
@@ -942,6 +1147,7 @@
                 <option value="Quran">Quran</option>
                 <option value="English">English</option>
                 <option value="Biology">Biology</option>
+                <option value="Urdu">Urdu</option>
                 <option value="Combined Subjects">Combined Subjects</option>
               </select>
             </div>
@@ -964,7 +1170,7 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong style="color: var(--navy); font-family: 'Fraunces', Georgia, serif;">THE STUDY SOCIETY</strong>
+        <strong style="color: var(--navy); font-family: 'Fraunces', Georgia, serif; letter-spacing: 0.02em;">THE STUDY SOCIETY</strong>
         <span> — A place to learn. A space to grow.</span>
       </div>
       <div>© <span id="year"></span> The Study Society. All rights reserved.</div>
@@ -991,7 +1197,8 @@
     const focusMap = {
       "Quran": "Focus: Gentle Tajweed, clear articulation, and steady recitation.",
       "English": "Focus: Confident reading, structured writing, and vocabulary.",
-      "Biology": "Focus: Clear biological concepts, diagrams, and guided practice."
+      "Biology": "Focus: Clear biological concepts, diagrams, and guided practice.",
+      "Urdu": "Focus: Reading fluency, script & writing practice, and speaking confidence."
     };
 
     function updatePreview() {
@@ -1020,8 +1227,8 @@
           const rect = card.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width - 0.5;
           const y = (e.clientY - rect.top) / rect.height - 0.5;
-          const rotateX = (-y * 6).toFixed(2);
-          const rotateY = (x * 7).toFixed(2);
+          const rotateX = (-y * 5.5).toFixed(2);
+          const rotateY = (x * 6.5).toFixed(2);
           card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
         });
 
@@ -1030,6 +1237,15 @@
         });
       });
     }
+
+    document.querySelectorAll(".faq-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+        item.classList.toggle("open", !isOpen);
+        btn.setAttribute("aria-expanded", String(!isOpen));
+      });
+    });
 
     const revealEls = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window && !prefersReducedMotion) {
@@ -1042,7 +1258,7 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
       revealEls.forEach((el) => observer.observe(el));
     } else {
@@ -1057,7 +1273,7 @@
       const name = document.getElementById("parentName").value.trim();
       const subj = document.getElementById("formSubject").value;
       successMsg.style.display = "block";
-      successMsg.textContent = `Thank you, ${name}. Your request for two free trial classes in ${subj} with The Study Society has been recorded.`;
+      successMsg.textContent = `Thank you, ${name}. Your request for two free trial classes in ${subj} with THE STUDY SOCIETY has been recorded.`;
       trialForm.reset();
     });
 
