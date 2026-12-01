@@ -6,37 +6,40 @@
   <title>THE STUDY SOCIETY — A place to learn. A space to grow.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ivory: #f8f5ef;
       --cream: #efe8dc;
       --beige: #e3dacb;
-      --surface: rgba(255, 254, 251, 0.9);
+      --surface: rgba(255, 254, 251, 0.82);
       --surface-strong: #ffffff;
+      --glass-white: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.78);
       --navy: #122138;
       --navy-deep: #091220;
       --navy-soft: #243b5c;
-      --sage: #557665;
-      --sage-dark: #3f5b4d;
-      --sage-tint: rgba(85, 118, 101, 0.12);
-      --dusty-blue: #547794;
-      --blue-tint: rgba(84, 119, 148, 0.12);
-      --warm-gold: #c29553;
+      --sage: #3f7a62;
+      --sage-dark: #2c5c48;
+      --sage-tint: rgba(63, 122, 98, 0.14);
+      --dusty-blue: #2d79a8;
+      --blue-tint: rgba(45, 121, 168, 0.14);
+      --warm-gold: #c8913b;
+      --gold-tint: rgba(200, 145, 59, 0.15);
       --ink: #122138;
-      --muted: #506073;
+      --muted: #4b5d73;
       --border: rgba(18, 33, 56, 0.11);
       --border-strong: rgba(18, 33, 56, 0.18);
       --radius-xl: 26px;
       --radius-lg: 20px;
       --radius-md: 14px;
       --shadow-card:
-        0 22px 50px -22px rgba(18, 33, 56, 0.17),
-        0 8px 20px -12px rgba(85, 118, 101, 0.11),
+        0 22px 50px -22px rgba(18, 33, 56, 0.18),
+        0 8px 20px -12px rgba(63, 122, 98, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.92);
       --shadow-elevated:
-        0 34px 68px -22px rgba(18, 33, 56, 0.25),
-        0 14px 28px -12px rgba(84, 119, 148, 0.17),
+        0 34px 70px -22px rgba(18, 33, 56, 0.26),
+        0 14px 30px -12px rgba(45, 121, 168, 0.2),
         inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
 
@@ -53,10 +56,10 @@
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 10% 6%, rgba(85, 118, 101, 0.09), transparent 40%),
-        radial-gradient(circle at 90% 14%, rgba(84, 119, 148, 0.1), transparent 42%),
-        radial-gradient(circle at 65% 78%, rgba(194, 149, 83, 0.07), transparent 46%),
-        linear-gradient(175deg, var(--ivory) 0%, var(--cream) 56%, var(--beige) 100%);
+        radial-gradient(circle at 8% 8%, rgba(63, 122, 98, 0.16), transparent 42%),
+        radial-gradient(circle at 92% 12%, rgba(45, 121, 168, 0.17), transparent 44%),
+        radial-gradient(circle at 75% 78%, rgba(200, 145, 59, 0.14), transparent 48%),
+        linear-gradient(175deg, var(--ivory) 0%, var(--cream) 55%, var(--beige) 100%);
       color: var(--ink);
       line-height: 1.65;
       overflow-x: hidden;
@@ -86,25 +89,65 @@
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
+      height: 3.5px;
       width: 0%;
       background: linear-gradient(90deg, var(--sage), var(--dusty-blue), var(--warm-gold));
       z-index: 60;
       transition: width 0.1s linear;
     }
 
-    /* Subtle Architectural Grid Overlay */
+    /* Ambient Mesh & Grid Overlay */
     .bg-grid {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(18, 33, 56, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(18, 33, 56, 0.025) 1px, transparent 1px);
+        linear-gradient(to right, rgba(18, 33, 56, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 33, 56, 0.03) 1px, transparent 1px);
       background-size: 48px 48px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 85%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 85%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 88%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 88%);
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+      animation: driftOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-emerald {
+      width: 340px;
+      height: 340px;
+      top: 8%;
+      left: -80px;
+      background: rgba(63, 122, 98, 0.16);
+    }
+
+    .orb-sky {
+      width: 380px;
+      height: 380px;
+      top: 22%;
+      right: -100px;
+      background: rgba(45, 121, 168, 0.16);
+      animation-delay: -5s;
+    }
+
+    .orb-gold {
+      width: 320px;
+      height: 320px;
+      bottom: 8%;
+      left: 22%;
+      background: rgba(200, 145, 59, 0.13);
+      animation-delay: -9s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -20px) scale(1.08); }
     }
 
     header, main, footer {
@@ -117,9 +160,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(248, 245, 239, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(248, 245, 239, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -157,7 +200,7 @@
       border-radius: 13px;
       background: linear-gradient(145deg, var(--sage), var(--dusty-blue));
       transform: translate3d(4px, 5px, -8px);
-      opacity: 0.88;
+      opacity: 0.92;
     }
 
     .logo-3d-front {
@@ -189,7 +232,7 @@
       color: var(--navy);
       text-shadow:
         0 1px 0 rgba(255, 255, 255, 0.92),
-        0 2px 0 rgba(85, 118, 101, 0.24),
+        0 2px 0 rgba(63, 122, 98, 0.24),
         0 5px 12px rgba(18, 33, 56, 0.15);
     }
 
@@ -258,7 +301,7 @@
     }
 
     .btn-primary {
-      background: linear-gradient(145deg, var(--navy-soft), var(--navy));
+      background: linear-gradient(135deg, var(--navy-soft), var(--navy) 55%, var(--sage-dark) 140%);
       color: #fff;
       box-shadow:
         0 12px 24px -10px rgba(18, 33, 56, 0.55),
@@ -268,15 +311,16 @@
     .btn-primary:hover {
       transform: translateY(-2px);
       box-shadow:
-        0 18px 32px -12px rgba(18, 33, 56, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+        0 18px 34px -12px rgba(18, 33, 56, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
 
     .btn-secondary {
-      background: var(--surface);
+      background: var(--glass-white);
+      backdrop-filter: blur(12px);
       color: var(--navy);
-      border-color: var(--border);
-      box-shadow: 0 6px 16px -10px rgba(18, 33, 56, 0.18);
+      border-color: var(--glass-border);
+      box-shadow: 0 8px 18px -10px rgba(18, 33, 56, 0.22);
     }
 
     .btn-secondary:hover {
@@ -303,12 +347,13 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--sage-tint);
-      border: 1px solid rgba(85, 118, 101, 0.26);
+      background: linear-gradient(135deg, var(--sage-tint), var(--blue-tint));
+      border: 1px solid rgba(63, 122, 98, 0.28);
       color: var(--sage-dark);
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 16px;
+      backdrop-filter: blur(8px);
     }
 
     .hero-3d-brand {
@@ -316,13 +361,11 @@
       font-size: clamp(1.35rem, 2.4vw, 1.85rem);
       font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--navy);
+      background: linear-gradient(125deg, var(--navy) 15%, var(--sage-dark) 58%, var(--dusty-blue) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 8px;
-      text-shadow:
-        0 1px 0 #fff,
-        0 2px 0 rgba(85, 118, 101, 0.28),
-        0 4px 0 rgba(84, 119, 148, 0.16),
-        0 10px 20px rgba(18, 33, 56, 0.16);
+      filter: drop-shadow(0 6px 14px rgba(18, 33, 56, 0.14));
     }
 
     h1 {
@@ -331,6 +374,12 @@
       letter-spacing: -0.02em;
       margin-bottom: 12px;
       font-weight: 700;
+    }
+
+    .gradient-accent {
+      background: linear-gradient(120deg, var(--sage-dark) 0%, var(--dusty-blue) 55%, var(--warm-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .tagline-banner {
@@ -360,10 +409,11 @@
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid var(--border);
+      background: var(--glass-white);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
       color: var(--navy);
-      box-shadow: 0 3px 8px -6px rgba(18, 33, 56, 0.25);
+      box-shadow: 0 4px 10px -6px rgba(18, 33, 56, 0.25);
     }
 
     .hero-actions {
@@ -390,9 +440,10 @@
       gap: 7px;
     }
 
-    /* 3D Interactive Tilt Cards */
+    /* 3D Interactive Tilt Cards & Floating 3D Badges */
     .tilt-wrap {
       perspective: 1100px;
+      position: relative;
     }
 
     .tilt-card {
@@ -403,34 +454,98 @@
 
     .tilt-card:hover {
       box-shadow: var(--shadow-elevated);
-      border-color: rgba(85, 118, 101, 0.35);
+      border-color: rgba(63, 122, 98, 0.42);
     }
 
     .tilt-inner {
       transform: translateZ(14px);
     }
 
-    /* Upgraded Developer-Grade Preview / Console Card */
-    .matchmaker {
-      background: linear-gradient(165deg, rgba(255, 255, 253, 0.96), rgba(247, 243, 235, 0.9));
+    .floating-3d-badge {
+      position: absolute;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 15px;
+      background: rgba(255, 254, 250, 0.86);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 18px 34px -12px rgba(18, 33, 56, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      animation: floatBadge 5.5s ease-in-out infinite;
+    }
+
+    .floating-3d-badge small {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .float-badge-top {
+      top: -18px;
+      right: -12px;
+      animation-delay: 0s;
+    }
+
+    .float-badge-bottom {
+      bottom: -16px;
+      left: -14px;
+      animation-delay: 2.2s;
+    }
+
+    .badge-3d-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--sage), var(--dusty-blue));
+      box-shadow: 0 6px 14px -4px rgba(18, 33, 56, 0.35);
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+      50% { transform: translateY(-8px) rotateZ(0.8deg); }
+    }
+
+    /* Upgraded Glass Console Card */
+    .matchmaker {
+      background: linear-gradient(160deg, rgba(255, 255, 254, 0.88), rgba(244, 239, 230, 0.78));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-xl);
       padding: 24px;
       box-shadow: var(--shadow-elevated);
       position: relative;
+      overflow: visible;
+    }
+
+    .matchmaker-clip {
+      border-radius: var(--radius-xl);
       overflow: hidden;
     }
 
-    .matchmaker::before {
+    .matchmaker-clip::before {
       content: "";
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       height: 4px;
-      background: linear-gradient(90deg, var(--navy), var(--sage), var(--dusty-blue));
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      background: linear-gradient(90deg, var(--navy), var(--sage), var(--dusty-blue), var(--warm-gold));
     }
 
     .console-topbar {
@@ -462,7 +577,13 @@
       height: 7px;
       border-radius: 50%;
       background: var(--sage);
-      box-shadow: 0 0 0 3px rgba(85, 118, 101, 0.22);
+      box-shadow: 0 0 0 3px rgba(63, 122, 98, 0.24);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
     }
 
     .console-mode {
@@ -500,7 +621,7 @@
       padding: 10px 13px;
       border-radius: 11px;
       border: 1px solid var(--border);
-      background: var(--surface-strong);
+      background: rgba(255, 255, 255, 0.92);
       font-family: inherit;
       font-size: 0.9rem;
       color: var(--ink);
@@ -510,16 +631,16 @@
     select:focus, input:focus {
       outline: none;
       border-color: var(--sage);
-      box-shadow: 0 0 0 4px rgba(85, 118, 101, 0.14);
+      box-shadow: 0 0 0 4px rgba(63, 122, 98, 0.16);
     }
 
     .preview-box {
       margin-top: 14px;
       padding: 16px;
       border-radius: var(--radius-md);
-      background: linear-gradient(155deg, rgba(18, 33, 56, 0.04), rgba(85, 118, 101, 0.11), rgba(84, 119, 148, 0.1));
-      border: 1px solid rgba(85, 118, 101, 0.26);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      background: linear-gradient(155deg, rgba(18, 33, 56, 0.04), rgba(63, 122, 98, 0.14), rgba(45, 121, 168, 0.13));
+      border: 1px solid rgba(63, 122, 98, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
       transition: transform 0.2s ease;
     }
 
@@ -531,7 +652,7 @@
     }
 
     .metric-pill {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 7px 9px;
@@ -626,8 +747,9 @@
 
     .card {
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
       padding: 24px;
       box-shadow: var(--shadow-card);
@@ -644,20 +766,22 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--sage), var(--dusty-blue));
-      opacity: 0.85;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--sage), var(--dusty-blue), var(--warm-gold));
+      opacity: 0.9;
     }
 
     .icon-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--sage-tint);
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--sage-tint), var(--blue-tint));
+      border: 1px solid rgba(255, 255, 255, 0.85);
       color: var(--sage-dark);
       display: grid;
       place-items: center;
       margin-bottom: 14px;
+      box-shadow: 0 8px 16px -8px rgba(18, 33, 56, 0.25);
     }
 
     .card-tag {
@@ -683,10 +807,154 @@
       color: var(--muted);
     }
 
+    /* Interactive Live Classroom Preview */
+    .classroom-card {
+      background: linear-gradient(155deg, rgba(255, 254, 251, 0.9), rgba(241, 236, 226, 0.82));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .classroom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .classroom-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .classroom-tab {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .classroom-tab:hover {
+      border-color: var(--sage);
+      background: var(--sage-tint);
+    }
+
+    .classroom-tab.active {
+      background: linear-gradient(135deg, var(--navy), var(--sage-dark));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -10px rgba(18, 33, 56, 0.5);
+    }
+
+    .classroom-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .whiteboard-panel {
+      background: linear-gradient(160deg, rgba(18, 33, 56, 0.96), rgba(22, 46, 66, 0.95));
+      color: #f8fafc;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .wb-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+    }
+
+    .whiteboard-panel h3 {
+      color: #ffffff;
+      font-size: 1.28rem;
+      margin-bottom: 6px;
+    }
+
+    .whiteboard-panel p {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .wb-sample-box {
+      padding: 15px 18px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 3.5px solid #34d399;
+      font-size: 0.88rem;
+    }
+
+    .wb-arabic {
+      font-family: "Amiri", serif;
+      font-size: 1.65rem;
+      color: #fcd34d;
+      direction: rtl;
+      text-align: right;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .mentor-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mentor-card {
+      flex: 1;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mentor-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sage), var(--dusty-blue));
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px -8px rgba(18, 33, 56, 0.35);
+    }
+
     /* Study Gallery Strip */
     .photo-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: var(--shadow-card);
@@ -723,8 +991,9 @@
     /* Global Schools & Colleges Tabs */
     .schools-panel {
       background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-xl);
       padding: 30px;
       box-shadow: var(--shadow-card);
@@ -793,14 +1062,14 @@
     .school-item {
       padding: 16px 18px;
       border-radius: var(--radius-md);
-      background: rgba(248, 245, 239, 0.75);
+      background: rgba(255, 255, 255, 0.76);
       border: 1px solid var(--border);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .school-item:hover {
       transform: translateY(-2px);
-      border-color: rgba(85, 118, 101, 0.35);
+      border-color: rgba(63, 122, 98, 0.38);
     }
 
     .school-item strong {
@@ -828,7 +1097,8 @@
       gap: 32px;
       align-items: center;
       background: var(--surface);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-xl);
       padding: 32px;
       box-shadow: var(--shadow-card);
@@ -897,8 +1167,8 @@
     }
 
     .featured-plan {
-      border-color: rgba(85, 118, 101, 0.44);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(85, 118, 101, 0.07));
+      border-color: rgba(63, 122, 98, 0.46);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(63, 122, 98, 0.1));
     }
 
     /* FAQ Accordion */
@@ -910,7 +1180,8 @@
 
     .faq-item {
       background: var(--surface);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-md);
       overflow: hidden;
       box-shadow: 0 10px 24px -18px rgba(18, 33, 56, 0.25);
@@ -959,8 +1230,9 @@
     /* Trial Booking */
     .trial-box {
       background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
       border-radius: var(--radius-xl);
       padding: 36px;
       box-shadow: var(--shadow-card);
@@ -974,8 +1246,8 @@
       margin-top: 18px;
       padding: 16px;
       border-radius: var(--radius-md);
-      background: linear-gradient(145deg, var(--sage-tint), var(--blue-tint));
-      border: 1px solid rgba(85, 118, 101, 0.22);
+      background: linear-gradient(145deg, var(--sage-tint), var(--blue-tint), var(--gold-tint));
+      border: 1px solid rgba(63, 122, 98, 0.24);
       font-size: 0.87rem;
       color: var(--muted);
       display: grid;
@@ -1002,7 +1274,7 @@
       padding: 14px 16px;
       border-radius: 12px;
       background: var(--sage-tint);
-      border: 1px solid rgba(85, 118, 101, 0.3);
+      border: 1px solid rgba(63, 122, 98, 0.34);
       color: var(--sage-dark);
       font-size: 0.9rem;
       font-weight: 600;
@@ -1014,8 +1286,8 @@
       padding: 32px 0;
       color: var(--muted);
       font-size: 0.88rem;
-      background: rgba(255, 254, 251, 0.65);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 254, 251, 0.72);
+      backdrop-filter: blur(12px);
     }
 
     .footer-inner {
@@ -1029,8 +1301,8 @@
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.is-visible {
@@ -1050,11 +1322,16 @@
       .grid-2,
       .school-list,
       .showcase-grid,
-      .trial-box {
+      .trial-box,
+      .classroom-grid {
         grid-template-columns: 1fr;
       }
 
       .nav-links {
+        display: none;
+      }
+
+      .floating-3d-badge {
         display: none;
       }
     }
@@ -1069,7 +1346,8 @@
       .trial-box,
       .showcase-grid,
       .schools-panel,
-      .matchmaker {
+      .matchmaker,
+      .classroom-card {
         padding: 22px;
       }
     }
@@ -1080,7 +1358,8 @@
         transform: none !important;
         transition: none !important;
       }
-      .tilt-card, .logo-3d-cube, .photo-card, .school-item {
+      .tilt-card, .logo-3d-cube, .photo-card, .school-item, .floating-3d-badge, .ambient-orb, .status-dot {
+        animation: none !important;
         transition: none !important;
       }
     }
@@ -1089,6 +1368,9 @@
 <body>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="ambient-orb orb-emerald" aria-hidden="true"></div>
+  <div class="ambient-orb orb-sky" aria-hidden="true"></div>
+  <div class="ambient-orb orb-gold" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
 
   <header>
@@ -1111,6 +1393,7 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#subjects">Subjects</a>
+        <a href="#classroom">Classroom</a>
         <a href="#global-schools">Global Schools</a>
         <a href="#trial-flow">Trial Flow</a>
         <a href="#plans">Plans</a>
@@ -1128,7 +1411,7 @@
         <div>
           <span class="eyebrow">1-on-1 Live Online Tuition • Ages 7–16 • US, Canada, Australia, Singapore &amp; Malaysia</span>
           <div class="hero-3d-brand">THE STUDY SOCIETY</div>
-          <h1>Personalised 1-on-1 lessons built around your child.</h1>
+          <h1>Personalised 1-on-1 lessons <span class="gradient-accent">built around your child.</span></h1>
           <p class="tagline-banner">A place to learn. A space to grow.</p>
           <p class="lead">
             Dedicated one-to-one online tutors in Quran, English, Biology, and Urdu for learners aged 7–16—combining structured academic guidance, patience, and flexible international schedules.
@@ -1143,7 +1426,7 @@
 
           <div class="hero-actions">
             <a href="#trial" class="btn btn-primary">Book Two Free Trial Classes</a>
-            <a href="#trial-flow" class="btn btn-secondary">See What Happens in Trials</a>
+            <a href="#classroom" class="btn btn-secondary">Preview Live Classroom</a>
           </div>
 
           <div class="trust-strip">
@@ -1163,74 +1446,92 @@
         </div>
 
         <div class="tilt-wrap">
+          <div class="floating-3d-badge float-badge-top" aria-hidden="true">
+            <span class="badge-3d-icon">3D</span>
+            <span>
+              Interactive Board
+              <small>Live Guided Practice</small>
+            </span>
+          </div>
+
+          <div class="floating-3d-badge float-badge-bottom" aria-hidden="true">
+            <span class="badge-3d-icon" style="background: linear-gradient(135deg, var(--dusty-blue), var(--warm-gold));">★</span>
+            <span>
+              Global Time Zones
+              <small>Ages 7–16 Custom Pace</small>
+            </span>
+          </div>
+
           <aside class="matchmaker tilt-card" aria-label="Interactive Learning Track Console">
-            <div class="tilt-inner">
-              <div class="console-topbar">
-                <span class="console-badge"><span class="status-dot"></span>Live Track Configurator</span>
-                <span class="console-mode">1-on-1 Format</span>
-              </div>
-
-              <h2>Learning Track &amp; Schedule Console</h2>
-              <p class="sub">Configure region, age group, subject, and rhythm to preview your child's track.</p>
-
-              <div class="field">
-                <label for="regionSelect">Family Time Zone / Country</label>
-                <select id="regionSelect">
-                  <option value="US-East">United States &amp; Canada East (EST / EDT)</option>
-                  <option value="US-Central">United States &amp; Canada Central (CST / CDT)</option>
-                  <option value="US-West">United States &amp; Canada West (PST / PDT)</option>
-                  <option value="UK">United Kingdom (GMT / BST)</option>
-                  <option value="AU">Australia (AEST / AEDT)</option>
-                  <option value="SG-MY">Singapore &amp; Malaysia (SGT / MYT)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="ageSelect">Student Age Band (7–16)</label>
-                <select id="ageSelect">
-                  <option value="Ages 7–10">Ages 7–10 (Foundations &amp; Confidence)</option>
-                  <option value="Ages 11–13">Ages 11–13 (Skill Building &amp; Structure)</option>
-                  <option value="Ages 14–16">Ages 14–16 (Exam Readiness &amp; Depth)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="subjectSelect">Subject Focus</label>
-                <select id="subjectSelect">
-                  <option value="Quran">Quran (Nazra, Tajweed &amp; Memorization)</option>
-                  <option value="English">English (Reading, Writing &amp; Comprehension)</option>
-                  <option value="Biology">Biology (Concepts, Diagrams &amp; Exam Prep)</option>
-                  <option value="Urdu">Urdu (Reading, Writing, Speaking &amp; Literature)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="freqSelect">Weekly Rhythm</label>
-                <select id="freqSelect">
-                  <option value="3 sessions / week">3 sessions / week (Steady routine)</option>
-                  <option value="2 sessions / week">2 sessions / week (Balanced pace)</option>
-                  <option value="5 sessions / week">5 sessions / week (Focused immersion)</option>
-                </select>
-              </div>
-
-              <div class="preview-box" id="previewBox">
-                <div class="preview-metrics">
-                  <div class="metric-pill">
-                    <small>Age Band</small>
-                    <strong id="metricAge">Ages 7–10</strong>
-                  </div>
-                  <div class="metric-pill">
-                    <small>Cadence</small>
-                    <strong id="metricFreq">3x / week</strong>
-                  </div>
-                  <div class="metric-pill">
-                    <small>Trial Offer</small>
-                    <strong>2 Free Live</strong>
-                  </div>
+            <div class="matchmaker-clip">
+              <div class="tilt-inner">
+                <div class="console-topbar">
+                  <span class="console-badge"><span class="status-dot"></span>Live Track Configurator</span>
+                  <span class="console-mode">1-on-1 Format</span>
                 </div>
-                <div class="preview-label">Active Track Summary</div>
-                <div class="preview-main" id="previewMain"></div>
-                <div class="preview-detail" id="previewDetail"></div>
+
+                <h2>Learning Track &amp; Schedule Console</h2>
+                <p class="sub">Configure region, age group, subject, and rhythm to preview your child's track.</p>
+
+                <div class="field">
+                  <label for="regionSelect">Family Time Zone / Country</label>
+                  <select id="regionSelect">
+                    <option value="US-East">United States &amp; Canada East (EST / EDT)</option>
+                    <option value="US-Central">United States &amp; Canada Central (CST / CDT)</option>
+                    <option value="US-West">United States &amp; Canada West (PST / PDT)</option>
+                    <option value="UK">United Kingdom (GMT / BST)</option>
+                    <option value="AU">Australia (AEST / AEDT)</option>
+                    <option value="SG-MY">Singapore &amp; Malaysia (SGT / MYT)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="ageSelect">Student Age Band (7–16)</label>
+                  <select id="ageSelect">
+                    <option value="Ages 7–10">Ages 7–10 (Foundations &amp; Confidence)</option>
+                    <option value="Ages 11–13">Ages 11–13 (Skill Building &amp; Structure)</option>
+                    <option value="Ages 14–16">Ages 14–16 (Exam Readiness &amp; Depth)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="subjectSelect">Subject Focus</label>
+                  <select id="subjectSelect">
+                    <option value="Quran">Quran (Nazra, Tajweed &amp; Memorization)</option>
+                    <option value="English">English (Reading, Writing &amp; Comprehension)</option>
+                    <option value="Biology">Biology (Concepts, Diagrams &amp; Exam Prep)</option>
+                    <option value="Urdu">Urdu (Reading, Writing, Speaking &amp; Literature)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="freqSelect">Weekly Rhythm</label>
+                  <select id="freqSelect">
+                    <option value="3 sessions / week">3 sessions / week (Steady routine)</option>
+                    <option value="2 sessions / week">2 sessions / week (Balanced pace)</option>
+                    <option value="5 sessions / week">5 sessions / week (Focused immersion)</option>
+                  </select>
+                </div>
+
+                <div class="preview-box" id="previewBox">
+                  <div class="preview-metrics">
+                    <div class="metric-pill">
+                      <small>Age Band</small>
+                      <strong id="metricAge">Ages 7–10</strong>
+                    </div>
+                    <div class="metric-pill">
+                      <small>Cadence</small>
+                      <strong id="metricFreq">3x / week</strong>
+                    </div>
+                    <div class="metric-pill">
+                      <small>Trial Offer</small>
+                      <strong>2 Free Live</strong>
+                    </div>
+                  </div>
+                  <div class="preview-label">Active Track Summary</div>
+                  <div class="preview-main" id="previewMain"></div>
+                  <div class="preview-detail" id="previewDetail"></div>
+                </div>
               </div>
             </div>
           </aside>
@@ -1331,6 +1632,54 @@
             <div class="photo-caption">
               <h3>Reading, Language &amp; Depth</h3>
               <p>Building strong comprehension, vocabulary, and academic confidence from age 7 to 16.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="classroom">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Interactive Live Classroom</span>
+          <h2>How a 1-on-1 Session Works on Screen</h2>
+          <p>Switch between subjects below to preview sample live whiteboard prompts and mentor coaching notes.</p>
+        </div>
+
+        <div class="classroom-card reveal">
+          <div class="classroom-bar">
+            <span style="font-size: 0.84rem; font-weight: 700; color: var(--navy);">Interactive Lesson Board Preview</span>
+            <div class="classroom-tabs" role="tablist" aria-label="Preview Subject Lesson">
+              <button class="classroom-tab active" type="button" data-lesson="quran">Quran &amp; Tajweed</button>
+              <button class="classroom-tab" type="button" data-lesson="biology">Biology</button>
+              <button class="classroom-tab" type="button" data-lesson="english">English</button>
+              <button class="classroom-tab" type="button" data-lesson="urdu">Urdu</button>
+            </div>
+          </div>
+
+          <div class="classroom-grid">
+            <div class="whiteboard-panel" id="whiteboardPanel"></div>
+
+            <div class="mentor-side">
+              <div class="mentor-card">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <span class="mentor-avatar">TS</span>
+                  <div>
+                    <strong style="display: block; font-size: 0.94rem; color: var(--navy);">1-on-1 Dedicated Mentor</strong>
+                    <span style="font-size: 0.78rem; color: var(--sage-dark); font-weight: 600;">Live Voice • Shared Board</span>
+                  </div>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--muted);">
+                  Every session adapts to your child's comfort level—pausing whenever a concept needs extra practice before moving ahead.
+                </p>
+              </div>
+
+              <div class="mentor-card">
+                <strong style="font-size: 0.86rem; color: var(--navy);">Parent Visibility &amp; Continuity</strong>
+                <p style="font-size: 0.84rem; color: var(--muted);">
+                  Clear weekly focus points and trial feedback so you know exactly how your child is progressing.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -1691,6 +2040,62 @@
       el.addEventListener("change", updatePreview);
     });
     updatePreview();
+
+    // Interactive Live Classroom Preview
+    const lessonsData = {
+      quran: {
+        badge: "TAJWEED & RECITATION BOARD",
+        title: "Makharij & Guided Recitation Practice",
+        desc: "Tutors highlight letter articulation points and Tajweed rules step by step while listening to live recitation.",
+        sample: `<div class="wb-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div>Mentor Note: Keep articulation calm, consistent, and unhurried across every syllable.</div>`
+      },
+      biology: {
+        badge: "VISUAL CONCEPT & DIAGRAM WALKTHROUGH",
+        title: "Cell Structure & Function Breakdown",
+        desc: "Complex topics like cell organelles, energy transfer, and systems are broken down into clear visual steps.",
+        sample: `<div><strong style="color:#6ee7b7;">Guided Check:</strong> Compare how a student explains mitochondria vs. chloroplasts in their own words before moving to past-paper style prompts.</div>`
+      },
+      english: {
+        badge: "READING, STRUCTURE & WRITING STUDIO",
+        title: "Paragraph Craft & Analytical Clarity",
+        desc: "Live editing helps learners turn rough ideas into structured topic sentences, supporting detail, and clear vocabulary.",
+        sample: `<div><strong style="color:#93c5fd;">Draft → Polish:</strong> Building strong transitions and precise verbs so essays read clearly and persuasively.</div>`
+      },
+      urdu: {
+        badge: "SCRIPT, READING & SPOKEN FLUENCY",
+        title: "Everyday Conversation & Urdu Script",
+        desc: "Students practice natural spoken phrases alongside letter recognition, joining forms, and reading comprehension.",
+        sample: `<div class="wb-arabic" style="font-size:1.35rem;">سیکھنے کا سفر، اعتماد کے ساتھ</div><div>Mentor Note: Blending comfortable conversation with structured reading at the child's pace.</div>`
+      }
+    };
+
+    const whiteboardPanel = document.getElementById("whiteboardPanel");
+    const classroomTabs = document.querySelectorAll(".classroom-tab");
+
+    function renderLesson(key) {
+      const item = lessonsData[key];
+      if (!item || !whiteboardPanel) return;
+      whiteboardPanel.innerHTML = `
+        <div>
+          <div class="wb-meta">
+            <span>${item.badge}</span>
+            <span>1-on-1 Live Board</span>
+          </div>
+          <h3 style="margin-top: 10px;">${item.title}</h3>
+          <p>${item.desc}</p>
+        </div>
+        <div class="wb-sample-box">${item.sample}</div>
+      `;
+    }
+
+    classroomTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        classroomTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderLesson(tab.dataset.lesson);
+      });
+    });
+    renderLesson("quran");
 
     document.querySelectorAll(".select-plan-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
